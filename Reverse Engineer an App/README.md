@@ -1,12 +1,12 @@
 ***Reverse engineering is debugging without the map.*** Instead of reading the design and predicting behavior, I observe the behavior and reconstruct the design.
 
 The goal is not to understand everything - it is to build a model of the application that is accurate enough to answer the questions in front of me: 
-- what shape is the data,
-- where does this data come from,
-- what triggers this request,
-- which component owns this decision,
-- where does the output go, and
-- what would break if I changed it.
+ - what shape is the data,
+ - where does this data come from,
+ - what triggers this request,
+ - which component owns this decision,
+ - where does the output go, and
+ - what would break if I changed it.
 
 # Start From the Outside
 
