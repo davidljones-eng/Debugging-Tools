@@ -1,4 +1,32 @@
+## Data Flow Diagrams (DFDs) in Structured Analysis
 
+**Data Flow Diagrams (DFDs)** are a crucial tool in the structured analysis phase of SA/SD. They visually represent the flow of data within a system, highlighting how information is exchanged between processes and external entities. Here's how DFDs are utilized in structured analysis:
+
+1. **Modeling Data Flow**: DFDs depict the movement of data through processes, showing inputs, outputs, and data stores without detailing the timing or sequence of data exchanges.
+2. **Identifying Processes**: Each process in a DFD represents a specific function that transforms input data into output data, facilitating a clear understanding of system operations.
+3. **Clarifying Requirements**: By illustrating data flows, DFDs help stakeholders visualize system functionality, ensuring that all necessary processes are included.
+4. **Facilitating Communication**: DFDs provide a common framework for developers and stakeholders, improving understanding and collaboration throughout the project lifecycle.
+
+## Elements of Data Flow Diagrams
+
+- **Processes**: Represented by circles or ovals, indicating where data is processed.
+- **Data Stores**: Shown as open-ended rectangles, representing where data is stored.
+- **External Entities**: Illustrated as squares, indicating outside actors that interact with the system.
+- **Data Flows**: Arrows that show the direction of data movement between processes, stores, and entities.
+
+**The goal is communication.** You don't need to know a lot of technical details and there is no code.
+
+## Context diagram
+
+Drawing DFD's is like a game where if you follow the rules honestly, you can be reasonably sure the design is correct and complete.
+
+With a few simple rules:
+
+1. **Inputs and outputs must match**: In the diagrams above each has the same inputs and outputs such that we can replace the first drawing's single process with the second drawing
+2. **No Miracles Allowed**: The data in the flows must have a source. When you are in a decomposition layer and it requires data that isn't plausibly coming from somewhere, there is a hole in the design or the layers above are structurally deficient
+3. **No black holes**: The data produced by a process must go somewhere. If not, there is a hole in the requirements or the layers above are structurally deficient
+4. **No avoidably vague process names**: Processes with names like *Process data* are a sign that the design is not finished or completely thought through.
+5. **Iterate until done**: Keep working until you have broken the problem down to sufficient detail, fixing mistakes as they are found.
 
 ---
 
