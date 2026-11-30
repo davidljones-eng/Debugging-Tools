@@ -1,14 +1,17 @@
 ***Reverse engineering is debugging without the map.*** Instead of reading the design and predicting behavior, I observe the behavior and reconstruct the design.
 
-The goal is not to understand everything - it is to build a model of the application that is accurate enough to answer the questions in front of me: 
- - what shape is the data,
- - where does this data come from,
- - what triggers this request,
- - which component owns this decision,
- - where does the output go, and
- - what would break if I changed it.
+The goal is not to understand everything—it is to build a model of the application that is accurate enough to answer the questions in front of me:
 
-# Start From the Outside
+- what shape is the data,
+- where does this data come from,
+- what triggers this request,
+- which component owns this decision,
+- where does the output go, and
+- what would break if I changed it.
+
+The work runs in four steps: observe the application from the outside, sketch a model of its data flow, look inside to confirm that model, and write down what I learned.
+
+## Start From the Outside
 
 The safest first view of an unknown application is the one its users and dependencies already have. I begin with what the app exposes before opening anything internal.
 
@@ -19,43 +22,61 @@ The safest first view of an unknown application is the one its users and depende
 
 This outside view is cheap and low-risk. It also produces evidence that stays useful after I start reading internals, because every theory about the code must agree with what the network and storage already showed.
 
-# Then Look Inside
+## Sketch the Data Flow
 
-## Phase I - Data Flow Diagrams (DFDs) in Structured Analysis
+Observations pile up quickly: requests, payloads, cookies, configuration keys. Before I open the code, I turn them into a model, and the model I reach for is a data flow diagram. A DFD answers the questions at the top of this page in a single picture: what data moves, where it comes from, what each component does with it, and where it ends up.
 
-**Data Flow Diagrams (DFDs)** are a crucial tool in the structured analysis phase of SA/SD. They visually represent the flow of data within a system, highlighting how information is exchanged between processes and external entities. Here's how DFDs are utilized in structured analysis:
+### What a Data Flow Diagram Is
 
-1. **Modeling Data Flow**: DFDs depict the movement of data through processes, showing inputs, outputs, and data stores without detailing the timing or sequence of data exchanges.
-2. **Identifying Processes**: Each process in a DFD represents a specific function that transforms input data into output data, facilitating a clear understanding of system operations.
-3. **Clarifying Requirements**: By illustrating data flows, DFDs help stakeholders visualize system functionality, ensuring that all necessary processes are included.
-4. **Facilitating Communication**: DFDs provide a common framework for developers and stakeholders, improving understanding and collaboration throughout the project lifecycle.
+**Data Flow Diagrams (DFDs)** come from Structured Analysis and Structured Design (SA/SD), where they were drawn before a system was built. They work just as well after the fact. A DFD shows how data moves through a system and how information is exchanged between processes and the world outside it. For reverse engineering, that means:
 
-### Elements of Data Flow Diagrams
+1. **Modeling data flow.** A DFD shows the movement of data through processes, with inputs, outputs, and data stores, without committing to the timing or sequence of exchanges. That suits an investigation where I know what moved long before I know exactly when.
+2. **Identifying processes.** Each process represents a specific function that transforms input data into output data. Naming them forces me to decide what each part of the application is actually for.
+3. **Exposing gaps.** Every flow in the diagram must be explained. A flow I cannot explain is a question about the application I have not answered yet.
+4. **Facilitating communication.** A DFD gives developers and stakeholders a shared picture of the system, even when nobody on the team wrote it.
 
-- **Processes**: Represented by circles or ovals, indicating where data is processed.
-- **Data Stores**: Shown as open-ended rectangles, representing where data is stored.
-- **External Entities**: Illustrated as squares, indicating outside actors that interact with the system.
-- **Data Flows**: Arrows that show the direction of data movement between processes, stores, and entities.
+### Elements of a Data Flow Diagram
 
-**The goal is communication.** You don't need to know a lot of technical details and there is no code.
+Each element answers one of the questions from the top of the page.
 
-## Phase II - Context diagram
+- **Processes**, drawn as circles or ovals, show where data is transformed. *Which component owns this decision?*
+- **Data stores**, drawn as open-ended rectangles, show where data is kept. *Where does this data come from, and where does it go?*
+- **External entities**, drawn as squares, are the users and systems outside the boundary that send or receive data. *What triggers this request?*
+- **Data flows**, drawn as arrows, show the direction data moves between processes, stores, and entities. Each one is labeled with the data it carries. *What shape is the data?*
 
-Drawing DFD's is like a game where if you follow the rules honestly, you can be reasonably sure the design is correct and complete.
+**The goal is communication.** The diagram contains no code, even when I built it by reading code, so anyone on the team can check it against what they know.
 
-You start at the top…
+### Drawing It Top-Down
 
-<p align="center"><img width="700" height="786" alt="image" src="https://github.com/user-attachments/assets/9143d420-b173-4085-af46-093a8271d7d0" /></p>
+Drawing DFDs is like a game: if you follow the rules honestly, you can be reasonably sure the model is correct and complete.
 
-With a few simple rules:
+You start at the top with a **context diagram**: the whole application as a single process, with only the data that crosses its boundary. Then you work your way down, splitting that one process into the processes inside it.
 
-1. **Inputs and outputs must match**: In the diagrams above each has the same inputs and outputs such that we can replace the first drawing's single process with the second drawing
-2. **No Miracles Allowed**: The data in the flows must have a source. When you are in a decomposition layer and it requires data that isn't plausibly coming from somewhere, there is a hole in the design or the layers above are structurally deficient
-3. **No black holes**: The data produced by a process must go somewhere. If not, there is a hole in the requirements or the layers above are structurally deficient
-4. **No avoidably vague process names**: Processes with names like *Process data* are a sign that the design is not finished or completely thought through.
-5. **Iterate until done**: Keep working until you have broken the problem down to sufficient detail, fixing mistakes as they are found.
+The example below models a tool-using AI agent. At the top, the agent takes an input message and returns an output message. One level down, that single process becomes four: assemble a prompt, generate output, handle that output, and use tools when the output asks for them.
 
-Once the external behavior is mapped, I follow one observed operation inward rather than reading the codebase from the top.
+<p align="center"><img width="700" height="786" alt="Context diagram of a tool-based agent, decomposed into Assemble Prompt, Generate Output, Handle Output, and Use Tool processes with an Agent Config data store" src="https://github.com/user-attachments/assets/9143d420-b173-4085-af46-093a8271d7d0" /></p>
+
+### The Rules Are a Checklist
+
+A few simple rules keep each level honest. When reverse engineering, every rule a diagram breaks points to something I have not found yet.
+
+1. **Inputs and outputs must match.** Each level must have the same inputs and outputs as the process it replaces, so the context diagram's single process could be swapped for the decomposition below it. If a lower level needs data the upper level never received, one of the two levels is wrong.
+2. **No miracles allowed.** The data in every flow must have a source. If a decomposition needs data that isn't plausibly coming from somewhere, there is a hole in the design or the levels above are structurally deficient. In an existing application, the data does come from somewhere: there is a request, store, or code path I have not found.
+3. **No black holes.** The data produced by a process must go somewhere. If it doesn't, there is a hole in the requirements or the levels above are structurally deficient. In an existing application, there is a store, queue, or side effect I have not found.
+4. **No avoidably vague process names.** Processes with names like *Process data* are a sign that the model is not finished or completely thought through.
+5. **Iterate until done.** Keep working until you have broken the problem down to sufficient detail, fixing mistakes as they are found.
+
+Applying the rules to the agent example turns up real questions:
+
+- **Thread ID arrives by miracle.** It first appears on the flow from Assemble Prompt to Generate Output, but the Input Message arriving at Assemble Prompt doesn't list it. Either the input message carries it, Assemble Prompt creates it, or it comes from a store the diagram does not show. Each answer means looking in a different place.
+- **"Generate Output" is vague.** It says what comes out, not what happens. If inspection confirms the step is a single model call, *Call Model* is a better name.
+- **The external entities are missing.** The input and output messages start and end at nothing. Drawing the user or client as an external entity makes clear who triggers the agent and who receives its answer.
+
+Each of these becomes an open question in my notes, and each one tells me where to look next.
+
+## Then Look Inside
+
+Once the external behavior is mapped and sketched, I follow one observed operation inward rather than reading the codebase from the top. The diagram tells me what to look for: each process is a handler to find, each flow is a payload to match, and each rule it breaks is a gap to close.
 
 A captured request gives me a route, a parameter name, or an error string. I search for that exact text in the source, the minified bundle, or the decompiled output. One concrete string is a better entry point than any directory tree.
 
@@ -68,14 +89,16 @@ From there, the earlier tools in this repository apply directly:
 
 For compiled or bundled applications, source maps, decompilers, and disassemblers make the internals readable enough to search. The output is rarely pleasant, but a function that formats the exact payload I captured is easy to recognize even with mangled names.
 
+What I find inside goes back into the diagram. A confirmed handler gets a precise process name, a newly found table becomes a data store, and a flow that turns out not to exist gets erased.
+
 ## Write the Model Down
 
-Reverse engineering produces knowledge that is easy to lose. I keep a running document beside the investigation:
+Reverse engineering produces knowledge that is easy to lose. The data flow diagram is the map. Beside it, I keep a running document for everything the map can't hold:
 
 - The workflow steps and the requests each one produces
-- The endpoints, handlers, tables, and queues involved
+- The endpoints, handlers, tables, and queues behind each process, store, and flow
 - Assumptions I made and whether they have been confirmed
-- Open questions and the observation that would settle each one
+- Open questions, including every rule the diagram still breaks, and the observation that would settle each one
 
 Each confirmed fact should point to its evidence: a captured request, a breakpoint, a log line, or a query. That keeps the model honest, and it lets the next person check my conclusions instead of trusting them.
 
