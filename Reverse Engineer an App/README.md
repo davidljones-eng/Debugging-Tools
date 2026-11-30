@@ -45,7 +45,7 @@ Drawing DFD's is like a game where if you follow the rules honestly, you can be 
 
 You start at the top…
 
-<img width="604" height="678" alt="image" src="https://github.com/user-attachments/assets/9143d420-b173-4085-af46-093a8271d7d0" />
+<p align="center"><img width="700" height="786" alt="image" src="https://github.com/user-attachments/assets/9143d420-b173-4085-af46-093a8271d7d0" /></p>
 
 With a few simple rules:
 
