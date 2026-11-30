@@ -43,6 +43,10 @@ This outside view is cheap and low-risk. It also produces evidence that stays us
 
 Drawing DFD's is like a game where if you follow the rules honestly, you can be reasonably sure the design is correct and complete.
 
+You start at the top…
+
+<img width="604" height="678" alt="image" src="https://github.com/user-attachments/assets/9143d420-b173-4085-af46-093a8271d7d0" />
+
 With a few simple rules:
 
 1. **Inputs and outputs must match**: In the diagrams above each has the same inputs and outputs such that we can replace the first drawing's single process with the second drawing
