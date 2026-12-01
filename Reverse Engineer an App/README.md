@@ -30,7 +30,22 @@ The safest first view of an unknown application is the one its users and depende
 - **Storage and configuration.** Cookies, local storage, environment files, feature flags, and configuration tables often explain behavior that looks mysterious from the code alone.
 - **The deployed artifacts.** Package manifests, lockfiles, bundled JavaScript, container images, and binary names reveal the frameworks and libraries in use. Knowing that a screen is built on a particular framework immediately narrows how its state and routing probably work.
 
-[insert here]
+### Pick one behavior, not “the whole app”
+
+*Rebuild the note-taking app* is not a testable task. *Determine what happens when a note containing a table is copied to the clipboard* is.
+
+Write the question as an observable contract:
+
+```text
+Input: a note containing plain text, a link, and a 2×2 table
+Action: copy the selection, then paste into a plain-text editor
+Observe: text, clipboard formats, ordering, and error behavior
+Out of scope: accounts, sync, server APIs, unrelated editor features
+```
+
+The smaller the behavior, the easier it is to trace, test and stop when the evidence runs out.
+
+This also keeps the agent from turning an investigation into an open-ended clone request.
 
 This outside view is cheap and low-risk. It also produces evidence that stays useful after I start reading internals, because every theory about the code must agree with what the workflow, network. storage and deployed artifacts have already showed.
 
