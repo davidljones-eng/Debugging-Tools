@@ -25,7 +25,7 @@ The work runs in four steps: observe the application from the outside, sketch a 
 
 The safest first view of an unknown application is the one its users and dependencies already have. I begin with what the app exposes before opening anything internal.
 
-- **The visible workflow.** Click through the feature that matters and write down each step, input, and result. A short written path becomes the reproduction every later observation hangs from.
+- **The visible workflow.** Define the boundaries - click through the feature that matters and write down the target, it's purpose, permitted actions, each step, input, result, and stop conditions. This written path becomes the reproduction every later observation hangs from.
 - **The network contract.** Open the browser developer tools or an intercepting proxy and record the traffic for that workflow. Endpoints, payload shapes, headers, status codes, and request order describe the application's real interface far more honestly than an old API document. See [Network Inspection Tools](<../5. Network Inspection Tools>).
 - **Storage and configuration.** Cookies, local storage, environment files, feature flags, and configuration tables often explain behavior that looks mysterious from the code alone.
 - **The deployed artifacts.** Package manifests, lockfiles, bundled JavaScript, container images, and binary names reveal the frameworks and libraries in use. Knowing that a screen is built on a particular framework immediately narrows how its state and routing probably work.
