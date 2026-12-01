@@ -40,7 +40,7 @@ The smaller the behavior, the easier it is to trace, test and stop when the evid
 
 This also keeps the agent from turning an investigation into an open-ended clone request.
 
-### Observe What the App Exposes
+### Observe What the System Design Exposes about the behavior
 
 The safest first view of an unknown application is the one its users and dependencies already have. I begin with what the app exposes before opening anything internal.
 
@@ -50,6 +50,34 @@ The safest first view of an unknown application is the one its users and depende
 - **The deployed artifacts.** Package manifests, lockfiles, bundled JavaScript, container images, and binary names reveal the frameworks and libraries in use. Knowing that a screen is built on a particular framework immediately narrows how its state and routing probably work.
 
 This outside view is cheap and low-risk. It also produces evidence that stays useful after I start reading internals, because every theory about the code must agree with what the workflow, network, storage and deployed artifacts have already shown.
+
+### Choose an analysis path
+
+The documented static workflow does not execute the supplied application code. 
+
+The question determines the path.
+- If the question is “which module handles this route?”, static analysis may be enough.
+- If it is “what exact request is sent after this click?”, we need an authorized runtime observation or capture.
+- If the question is about a native function, we need a supported provider and a disassembly-level trace.
+
+### Analyze the smallest useful target
+
+- Ask for a summary or a specific module page from the saved Evidence, then trace only the modules related to the behavior under study.
+- Do not send an entire bundle or an unbounded report to the model merely because an AI tool can produce it.
+
+### Ask the agent to show its evidence trail
+
+Give the agent a narrow prompt that requests locations and uncertainty.
+
+[insert #1]
+
+This preserves limitations and coverage.
+
+Those distinctions are more valuable than a polished pseudocode block with no provenance.
+
+Keep a small investigation ledger alongside the output:
+
+[insert #2]
 
 ## Sketch the Data Flow
 
