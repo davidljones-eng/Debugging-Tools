@@ -98,7 +98,7 @@ A few simple rules keep each level honest. When reverse engineering, every rule 
 Applying the rules to the agent example turns up real questions:
 
 - **Thread ID arrives by miracle.** It first appears on the flow from Assemble Prompt to Generate Output, but the Input Message arriving at Assemble Prompt doesn't list it. Either the input message carries it, Assemble Prompt creates it, or it comes from a store the diagram does not show. Each answer means looking in a different place.
-- **"Generate Output" is vague.** It says what comes out, not what happens. If inspection confirms the step is a single model call, *Call Model* is a better name.
+- **"Generate Output" is vague.** It says what comes out, not what happens. If inspection confirms the step is a single language-model call, *Call Model* is a better name.
 - **The external entities are missing.** The input and output messages start and end at nothing. Drawing the user or client as an external entity makes clear who triggers the agent and who receives its answer.
 
 Each of these becomes an open question in my notes, and each one tells me where to look next.
@@ -126,12 +126,12 @@ Runtime capture can show an event or request occurred in one controlled run, but
 
 Use a disposable account or environment. Do not attach a debugger or drive a third-party process outside the authorization boundary.
 
-Record what was not observed as unknown rather than filling the gap with model confidence.
+Record what was not observed as unknown rather than filling the gap with the agent's confidence.
 
 ### Analyze the smallest useful target
 
 - Ask for a summary, or the analysis of one specific module, from the saved analysis results, then trace only the modules related to the behavior under study.
-- Do not send an entire bundle or an unbounded report to the model merely because an AI tool can produce it.
+- Do not send an entire bundle or an unbounded report to the agent merely because an AI tool can produce it.
 
 ### Ask the agent to show its evidence trail
 
