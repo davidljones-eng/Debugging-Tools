@@ -15,9 +15,9 @@ The goal is not to understand everything—it is to build a model of the applica
 
 ---
 
-This is a four-phase workflow for taking one behavior from an artifact to a tested, independent implementation.
+This is a five-phase workflow for taking one behavior from an artifact to a tested, independent implementation.
 
-The four phases: observe the application from the outside, sketch a model of its data flow, look inside to confirm that model, and write down what I learned.
+The five phases: observe the application from the outside, sketch a model of its data flow, look inside to confirm that model, write down what I learned, then implement independently and compare behavior.
 
 #### Please Note that the workflow is the engineering contribution; the tool does not make the result correct by itself.
 
@@ -204,6 +204,16 @@ Unknown: merged cells, empty cells, and copy across multiple blocks
 The distinction between *known* and *unknown* keeps the implementation honest.
 
 Add edge cases only when they matter to the approved goal. If the target's behavior is inconsistent across versions, write version-specific cases instead of smoothing them into one rule.
+
+## Implement Independently, Then Compare Observable Behavior
+
+Build the replacement from the specification, not from copied source, binaries, proprietary assets or decompiled code.
+
+*Use synthetic fixtures and a differential test harness where permitted:* run the same inputs through the authorized original and the new implementation, then compare outputs.
+
+For deterministic native functions, compare return values over a bounded input domain.
+
+For UI behavior, compare state transitions and emitted formats rather than pixel-perfect appearance unless visuals are part of the contract.
 
 ## Stay Within Bounds
 
