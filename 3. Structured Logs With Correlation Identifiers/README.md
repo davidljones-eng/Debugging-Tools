@@ -1,5 +1,7 @@
 # Structured Logs With Correlation Identifiers
 
+> **Question it answers:** What happened during this production operation, and where did it stop progressing?
+
 [Interactive debugging](<../2. An Interactive Debugger>) is excellent for reproducible local behavior. Production failures require evidence that survives after the request and process are gone.
 
 That is where structured logs become essential.
@@ -8,7 +10,7 @@ That is where structured logs become essential.
 
 A useful log entry should describe an event through stable fields rather than only through a sentence. The operation name, request identifier, user or tenant identifier where appropriate, entity identifier, status, duration, and safe error category allow logs to be searched and connected later.
 
-```
+```js
 logger.info({
   event: "invoice_generation_completed",
   requestId,
@@ -26,6 +28,12 @@ Without correlation, production debugging becomes a search through approximate t
 Good logs also require restraint. Recording entire request bodies, authentication headers, user entities, or external responses can expose sensitive data and create so much noise that the useful evidence becomes difficult to find.
 
 I want logs to answer what happened, which operation it belonged to, and where the operation stopped progressing. I do not want them to become an uncontrolled copy of production data.
+
+## Watch For
+
+- **Add the trace ID.** When the service also emits [traces](<../8. Distributed Tracing>), include the trace ID in each entry so a log line opens the full timeline and a slow span leads back to its logs. OpenTelemetry's logging integrations do this automatically.
+- **Redact in the logger, not by convention.** Configure the logger to drop or mask fields such as `authorization`, `password`, `token`, and `cookie`, so one careless call cannot leak them.
+- **Use levels deliberately.** `error` should mean someone needs to act. If everything is an error, alerting on errors stops working.
 
 ---
 
