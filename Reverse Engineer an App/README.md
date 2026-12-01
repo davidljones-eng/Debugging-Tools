@@ -190,6 +190,21 @@ Next check: paste a merged-cell table
 
 The model can then become tests. A characterization test records what the application currently does, correct or not, so I can change it without accidentally changing something else. That is the same idea as [a minimal reproduction](<../1. A Minimal Reproduction or Failing Test>), applied to behavior I do not yet fully understand.
 
+### Write the behavior specification before coding
+
+Turn evidence into a short, testable specification:
+
+```text
+Given: a selected table with two rows and two columns
+When: the user copies and pastes into a plain-text editor
+Then: rows remain ordered and cells are separated by tabs
+Unknown: merged cells, empty cells, and copy across multiple blocks
+```
+
+The distinction between *known* and *unknown* keeps the implementation honest.
+
+Add edge cases only when they matter to the approved goal. If the target's behavior is inconsistent across versions, write version-specific cases instead of smoothing them into one rule.
+
 ## Stay Within Bounds
 
 Reverse engineering is a normal part of maintaining software, but it has limits worth stating plainly. I only take apart applications that my team owns, that we are licensed to inspect, or that we have explicit permission to analyze. I check license terms before decompiling third-party code, keep captured traffic and credentials out of shared notes, and work against a test environment or test accounts rather than live customer data whenever possible.
