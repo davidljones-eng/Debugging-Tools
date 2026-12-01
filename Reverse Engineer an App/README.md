@@ -9,7 +9,17 @@ The goal is not to understand everything—it is to build a model of the applica
 - where does the output go, and
 - what would break if I changed it.
 
+---
+
+***The useful shift is that an agent can ask tools to inspect a target, cite the evidence it found and leave unresolved questions visible.***
+
+---
+
+This is a ten-step workflow for taking one behavior from an artifact to a tested, independent implementation.
+
 The work runs in four steps: observe the application from the outside, sketch a model of its data flow, look inside to confirm that model, and write down what I learned.
+
+#### Please Note that the workflow is the engineering contribution; the tool does not make the result correct by itself.
 
 ## Start From the Outside
 
