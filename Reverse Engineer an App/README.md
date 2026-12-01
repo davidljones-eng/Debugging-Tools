@@ -15,20 +15,13 @@ The goal is not to understand everything—it is to build a model of the applica
 
 ---
 
-This is a ten-step workflow for taking one behavior from an artifact to a tested, independent implementation.
+This is a four-phase workflow for taking one behavior from an artifact to a tested, independent implementation.
 
-The work runs in four steps: observe the application from the outside, sketch a model of its data flow, look inside to confirm that model, and write down what I learned.
+The four phases: observe the application from the outside, sketch a model of its data flow, look inside to confirm that model, and write down what I learned.
 
 #### Please Note that the workflow is the engineering contribution; the tool does not make the result correct by itself.
 
 ## Start From the Outside
-
-The safest first view of an unknown application is the one its users and dependencies already have. I begin with what the app exposes before opening anything internal.
-
-- **The visible workflow.** Define the boundaries - click through the feature that matters and write down the target, it's purpose, permitted actions, each step, input, result, and stop conditions. This written path becomes the reproduction every later observation hangs from.
-- **The network contract.** Open the browser developer tools or an intercepting proxy and record the traffic for that workflow. Endpoints, payload shapes, headers, status codes, and request order describe the application's real interface far more honestly than an old API document. See [Network Inspection Tools](<../5. Network Inspection Tools>).
-- **Storage and configuration.** Cookies, local storage, environment files, feature flags, and configuration tables often explain behavior that looks mysterious from the code alone.
-- **The deployed artifacts.** Package manifests, lockfiles, bundled JavaScript, container images, and binary names reveal the frameworks and libraries in use. Knowing that a screen is built on a particular framework immediately narrows how its state and routing probably work.
 
 ### Pick one behavior, not “the whole app”
 
@@ -47,7 +40,16 @@ The smaller the behavior, the easier it is to trace, test and stop when the evid
 
 This also keeps the agent from turning an investigation into an open-ended clone request.
 
-This outside view is cheap and low-risk. It also produces evidence that stays useful after I start reading internals, because every theory about the code must agree with what the workflow, network. storage and deployed artifacts have already showed.
+### Observe What the App Exposes
+
+The safest first view of an unknown application is the one its users and dependencies already have. I begin with what the app exposes before opening anything internal.
+
+- **The visible workflow.** Define the boundaries - click through the feature that matters and write down the target, its purpose, permitted actions, each step, input, result, and stop conditions. This written path becomes the reproduction every later observation hangs from.
+- **The network contract.** Open the browser developer tools or an intercepting proxy and record the traffic for that workflow. Endpoints, payload shapes, headers, status codes, and request order describe the application's real interface far more honestly than an old API document. See [Network Inspection Tools](<../5. Network Inspection Tools>).
+- **Storage and configuration.** Cookies, local storage, environment files, feature flags, and configuration tables often explain behavior that looks mysterious from the code alone.
+- **The deployed artifacts.** Package manifests, lockfiles, bundled JavaScript, container images, and binary names reveal the frameworks and libraries in use. Knowing that a screen is built on a particular framework immediately narrows how its state and routing probably work.
+
+This outside view is cheap and low-risk. It also produces evidence that stays useful after I start reading internals, because every theory about the code must agree with what the workflow, network, storage and deployed artifacts have already shown.
 
 ## Sketch the Data Flow
 
