@@ -51,34 +51,6 @@ The safest first view of an unknown application is the one its users and depende
 
 This outside view is cheap and low-risk. It also produces evidence that stays useful after I start reading internals, because every theory about the code must agree with what the workflow, network, storage and deployed artifacts have already shown.
 
-### Choose an analysis path
-
-The documented static workflow does not execute the supplied application code. 
-
-The question determines the path.
-- If the question is “which module handles this route?”, static analysis may be enough.
-- If it is “what exact request is sent after this click?”, we need an authorized runtime observation or capture.
-- If the question is about a native function, we need a supported provider and a disassembly-level trace.
-
-### Analyze the smallest useful target
-
-- Ask for a summary or a specific module page from the saved Evidence, then trace only the modules related to the behavior under study.
-- Do not send an entire bundle or an unbounded report to the model merely because an AI tool can produce it.
-
-### Ask the agent to show its evidence trail
-
-Give the agent a narrow prompt that requests locations and uncertainty.
-
-[insert #1]
-
-This preserves limitations and coverage.
-
-Those distinctions are more valuable than a polished pseudocode block with no provenance.
-
-Keep a small investigation ledger alongside the output:
-
-[insert #2]
-
 ## Sketch the Data Flow
 
 Observations pile up quickly: requests, payloads, cookies, configuration keys. Before I open the code, I turn them into a model, and the model I reach for is a data flow diagram. A DFD answers the questions at the top of this page in a single picture: what data moves, where it comes from, what each component does with it, and where it ends up.
@@ -135,6 +107,41 @@ Each of these becomes an open question in my notes, and each one tells me where 
 
 Once the external behavior is mapped and sketched, I follow one observed operation inward rather than reading the codebase from the top. The diagram tells me what to look for: each process is a handler to find, each flow is a payload to match, and each rule it breaks is a gap to close.
 
+### Choose an analysis path
+
+The documented static workflow does not execute the supplied application code. 
+
+The question determines the path.
+- If the question is “which module handles this route?”, static analysis may be enough.
+- If it is “what exact request is sent after this click?”, we need an authorized runtime observation or capture.
+- If the question is about a native function, we need a supported provider and a disassembly-level trace.
+
+### Analyze the smallest useful target
+
+- Ask for a summary or a specific module page from the saved Evidence, then trace only the modules related to the behavior under study.
+- Do not send an entire bundle or an unbounded report to the model merely because an AI tool can produce it.
+
+### Ask the agent to show its evidence trail
+
+Give the agent a narrow prompt that requests locations and uncertainty.
+
+```text
+Investigate how this authorized build handles [one feature].
+
+1. Trace the relevant modules/functions and callers.
+2. For every conclusion, cite the artifact location or runtime observation.
+3. Mark each statement as observed, inferred, unknown, or unavailable.
+4. Record the analysis coverage and any omitted paths.
+5. Do not modify the target or implement a replacement yet.
+6. Stop when the evidence does not support the next step.
+```
+
+This preserves limitations and coverage.
+
+Those distinctions are more valuable than a polished pseudocode block with no provenance.
+
+### Trace with the tools in this repository
+
 A captured request gives me a route, a parameter name, or an error string. I search for that exact text in the source, the minified bundle, or the decompiled output. One concrete string is a better entry point than any directory tree.
 
 From there, the earlier tools in this repository apply directly:
@@ -158,6 +165,16 @@ Reverse engineering produces knowledge that is easy to lose. The data flow diagr
 - Open questions, including every rule the diagram still breaks, and the observation that would settle each one
 
 Each confirmed fact should point to its evidence: a captured request, a breakpoint, a log line, or a query. That keeps the model honest, and it lets the next person check my conclusions instead of trusting them.
+
+Keep a small investigation ledger alongside the output:
+
+```text
+Claim: pasted table keeps row order
+State: observed in one controlled paste
+Evidence: capture ID / module location / test case
+Coverage: desktop build, version, OS; not checked in web client
+Next check: paste a merged-cell table
+```
 
 The model can then become tests. A characterization test records what the application currently does, correct or not, so I can change it without accidentally changing something else. That is the same idea as [a minimal reproduction](<../1. A Minimal Reproduction or Failing Test>), applied to behavior I do not yet fully understand.
 
