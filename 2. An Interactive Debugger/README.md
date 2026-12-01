@@ -1,5 +1,7 @@
 # An Interactive Debugger
 
+> **Question it answers:** Where does this execution first differ from what I expected?
+
 [Logs](<../3. Structured Logs With Correlation Identifiers>) tell me what the code decided to record. An interactive debugger lets me inspect what the program is actually doing at a precise moment.
 
 ***Breakpoints, conditional breakpoints, watch expressions, and call-stack inspection are especially useful when the failure occurs inside one process and can be reproduced locally or in a controlled environment.*** They allow me to stop execution before the visible error and examine the state that produced it.
@@ -15,6 +17,24 @@ The debugger also exposes assumptions hidden by familiar code. A function may be
 The tool is strongest when I begin with a prediction. I expect this branch to run, this relation to exist, or this variable to contain the original request value. When the debugger disproves that prediction, the investigation becomes narrower.
 
 Stepping randomly through code can become another form of guessing. The debugger creates leverage when it is used to test a specific understanding of the execution.
+
+## Example
+
+Most runtimes can start paused, or stop at a line without editing the code:
+
+```bash
+# Node: start paused, then attach from Chrome DevTools or VS Code
+node --inspect-brk server.js
+
+# Python: break at a line only when the suspicious condition holds
+python -m pdb -c 'b billing/invoice.py:88, invoice.id == "inv_8812"' -c c app.py
+```
+
+## Watch For
+
+- **Never pause a shared or production process.** A breakpoint stops every request that process is handling. Use logpoints, which log instead of stopping, or bring the failure to a [reproduction](<../1. A Minimal Reproduction or Failing Test>).
+- **Keep debug ports private.** Attaching to a container or remote host usually means port-forwarding, for example `kubectl port-forward`. An exposed debug port lets anyone run code in the process.
+- **Pausing changes timing.** Race conditions can vanish under a debugger. For those, use logs or a record-and-replay debugger such as `rr` for native code.
 
 ---
 
