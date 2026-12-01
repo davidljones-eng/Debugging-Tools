@@ -2,28 +2,30 @@
 
 Vibe coding has a loop. So does vibe debugging. Done badly, it spirals. Done well, it closes in two or three turns.
 
-1. The symptom shows up. A user reports it, a test fails, a Sentry alert fires, the page is suddenly slow. Something that worked yesterday does not work today.
+## The Loop
+
+1. The symptom shows up. A user reports it, a test fails, an [error-tracking](<../4. Centralized Error Tracking>) alert fires, the page is suddenly slow. Something that worked yesterday does not work today.
 
 2. You frame the symptom in natural language. Not "TypeError on line 47," but "after a user signs up, the dashboard loads for them but the sidebar is empty." The model investigates intent, not just text.
 
 3. You feed the AI structured context. This is the part most people skip. The model needs:
 
-   - The exact error message and stack trace
+   - The exact error message and stack trace, ideally from your [error tracker](<../4. Centralized Error Tracking>)
    - The relevant source file (not the whole repo)
    - The most recent diff in the affected area
-   - One signal of production state: a log line, a query result, a screenshot
+   - One signal of production state: a [log line](<../3. Structured Logs With Correlation Identifiers>), a [query result](<../6. Database Query Plans and Slow-Query Evidence>), a screenshot
 
-4. You ask for an explanation before a fix. Have the model walk through its theory. If the theory is wrong, you catch it before any code changes. If the theory is right, the patch is usually trivial.
+4. You ask for an explanation before a fix. Have the model walk through its theory. If the theory is wrong, you catch it before any code changes. If the theory is right, the patch is usually trivial. Asking the model to label each claim as observed, inferred, or unknown, as in [Reverse Engineer a Feature](<../Reverse Engineer a Feature>), makes a wrong theory easier to spot.
 
-5. You verify by running the failing case yourself. Not "tests pass" — verify the actual flow. AI-generated fixes often pass tests by deleting the failing assertion.
+5. You verify by running the [failing case](<../1. A Minimal Reproduction or Failing Test>) yourself. Not "tests pass" — verify the actual flow. AI-generated fixes often pass tests by deleting the failing assertion.
 
 6. If the bug is systemic, stop and escalate. Two failed attempts means the model does not have the right context, or the bug is not localized. Get a human in the loop.
 
-That is the whole protocol. Most "vibe debugging is a nightmare" stories come from skipping step 3 and 4 and chasing the loop in step 5 forever.
+That is the whole protocol. Most "vibe debugging is a nightmare" stories come from skipping steps 3 and 4 and chasing the loop in step 5 forever.
 
 Two adjacent practices keep the loop short:
 
-- **Vibe logging.** Before you re-prompt, add print statements, assertions, or instrumentation to the code path you suspect. Give the next AI turn signal it cannot otherwise see. This is the cheapest leverage in the workflow.
+- **Vibe logging.** Before you re-prompt, add print statements, assertions, or [instrumentation](<../3. Structured Logs With Correlation Identifiers>) to the code path you suspect. Give the next AI turn signal it cannot otherwise see. This is the cheapest leverage in the workflow.
 - **Vibe refactor.** Once a fix lands, schedule a small follow-up session to rename, deduplicate, and comment the touched area. AI-generated code tolerates this beautifully and the next debug session benefits.
 
 -----
@@ -44,7 +46,7 @@ These are not edge cases. They are the modal failure profile of vibe-coded apps.
 
 ## The Tools That Help
 
-There is no single vibe debugging tool any more than there is a single vibe coding tool. There are categories, and you pick based on where the bug lives.
+There is no single vibe debugging tool any more than there is a single vibe coding tool. There are categories, and you pick based on where the bug lives. The products below are examples as of 2026; this space changes quickly.
 
 **IDE-side debugging**
 
@@ -84,7 +86,7 @@ For those classes, the right answer is either a senior engineer who already know
 If you are shipping AI-generated code and want to fix what breaks without the panic loop:
 
 1. Catalog the most common failure modes in your stack. Our Vibe Debugging hub is a starting point. Bookmark the three problem pages most relevant to you.
-2. Adopt the loop. Symptom in natural language, context with the message, ask for explanation before a fix, verify the actual flow, escalate after two failed attempts.
+2. Adopt [the loop](#the-loop) above, including its rule to escalate after two failed attempts.
 3. Pair an IDE tool with a triage tool. Cursor or Claude Code for the editor, Sentry's AI or a similar service for production signal.
 4. Have an escalation path. Know which problems you will hand off, and to whom. Our agencies directory is filtered specifically for fixing AI-generated apps.
 5. Audit before you scale. A vibe-coded MVP at 100 users is fine. The same code at 10,000 users with a payment flow needs a human review pass.
