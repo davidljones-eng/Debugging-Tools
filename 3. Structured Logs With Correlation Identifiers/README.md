@@ -1,8 +1,10 @@
-Interactive debugging is excellent for reproducible local behavior. Production failures require evidence that survives after the request and process are gone.
+# Structured Logs With Correlation Identifiers
+
+[Interactive debugging](<../2. An Interactive Debugger>) is excellent for reproducible local behavior. Production failures require evidence that survives after the request and process are gone.
 
 That is where structured logs become essential.
 
-<p align="center"><img width="877" height="612" alt="image" src="https://github.com/user-attachments/assets/11134159-aa41-41e6-8458-30da32d12c0e" /></p>
+<p align="center"><img width="877" height="612" alt="One request flowing through authentication, service, database and worker, each step logging an event tied to the same request_id, above a pile of unrelated log lines from other requests" src="https://github.com/user-attachments/assets/11134159-aa41-41e6-8458-30da32d12c0e" /></p>
 
 A useful log entry should describe an event through stable fields rather than only through a sentence. The operation name, request identifier, user or tenant identifier where appropriate, entity identifier, status, duration, and safe error category allow logs to be searched and connected later.
 
@@ -24,3 +26,7 @@ Without correlation, production debugging becomes a search through approximate t
 Good logs also require restraint. Recording entire request bodies, authentication headers, user entities, or external responses can expose sensitive data and create so much noise that the useful evidence becomes difficult to find.
 
 I want logs to answer what happened, which operation it belonged to, and where the operation stopped progressing. I do not want them to become an uncontrolled copy of production data.
+
+---
+
+[← Previous: An Interactive Debugger](<../2. An Interactive Debugger>) · [Contents](../README.md#contents) · [Next: Centralized Error Tracking →](<../4. Centralized Error Tracking>)

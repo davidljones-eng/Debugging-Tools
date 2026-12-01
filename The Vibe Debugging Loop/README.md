@@ -1,3 +1,5 @@
+# The Vibe Debugging Loop
+
 Vibe coding has a loop. So does vibe debugging. Done badly, it spirals. Done well, it closes in two or three turns.
 
 1. The symptom shows up. A user reports it, a test fails, a Sentry alert fires, the page is suddenly slow. Something that worked yesterday does not work today.
@@ -91,3 +93,6 @@ The shortcut: if you already shipped something with AI and you are not sure what
 
 https://vibecoding.app/vibe-debugging
 
+---
+
+[← Previous: Memory and Heap Analysis](<../10. Memory and Heap Analysis>) · [Contents](../README.md#contents) · [Next: Reverse Engineer a Feature →](<../Reverse Engineer a Feature>)

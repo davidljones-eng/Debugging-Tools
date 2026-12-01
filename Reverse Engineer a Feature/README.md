@@ -1,3 +1,5 @@
+# Reverse Engineer a Feature
+
 ***Reverse engineering is debugging without the map.*** Instead of reading the design and predicting behavior, I observe the behavior and reconstruct the design.
 
 The goal is not to understand everything—it is to build a model of the application that is accurate enough to answer the questions in front of me:
@@ -238,3 +240,7 @@ Reverse engineering is a normal part of maintaining software, but it has limits 
 An unfamiliar application is not unknowable. It is unobserved.
 
 Every request it sends, every row it writes, and every function it calls is evidence. Collect that evidence one workflow at a time, confirm each theory against what the system actually did, and the design that nobody documented starts to describe itself.
+
+---
+
+[← Previous: The Vibe Debugging Loop](<../The Vibe Debugging Loop>) · [Contents](../README.md#contents)

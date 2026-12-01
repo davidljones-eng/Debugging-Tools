@@ -14,6 +14,8 @@ No single tool explains the complete system. The value comes from knowing which 
 
 ## Contents
 
+### The Ten Tools
+
 1. [A Minimal Reproduction or Failing Test](<1. A Minimal Reproduction or Failing Test>)
 2. [An Interactive Debugger](<2. An Interactive Debugger>)
 3. [Structured Logs With Correlation Identifiers](<3. Structured Logs With Correlation Identifiers>)
@@ -24,14 +26,38 @@ No single tool explains the complete system. The value comes from knowing which 
 8. [Distributed Tracing](<8. Distributed Tracing>)
 9. [CPU Profilers and Flame Graphs](<9. CPU Profilers and Flame Graphs>)
 10. [Memory and Heap Analysis](<10. Memory and Heap Analysis>)
-11. [The Vibe Debugging Loop](<The Vibe Debugging Loop>)
-12. [Reverse Engineer a Feature](<Reverse Engineer a Feature>)
+
+### Workflows
+
+Two workflows that put the tools to work on a particular kind of problem:
+
+- [The Vibe Debugging Loop](<The Vibe Debugging Loop>): debugging AI-generated code with an AI assistant without getting stuck in a loop of failed fixes.
+- [Reverse Engineer a Feature](<Reverse Engineer a Feature>): taking one undocumented behavior from observation to a tested, independent implementation.
+
+## Which Tool Answers Which Question
+
+Start from the symptom in front of you, then reach for the tool that produces the missing evidence.
+
+| Symptom | Question to answer | Start with |
+| --- | --- | --- |
+| It fails sometimes, and nobody can make it happen on demand | What are the smallest conditions that trigger it? | [1. Reproduction](<1. A Minimal Reproduction or Failing Test>) |
+| It reproduces locally, but the cause is unclear | Where does execution first differ from what I expected? | [2. Debugger](<2. An Interactive Debugger>) |
+| It failed in production and the process is gone | What happened during that operation, step by step? | [3. Structured logs](<3. Structured Logs With Correlation Identifiers>) |
+| Users are hitting errors, but nobody knows how many or since when | Which failures affect real users, how often, and since which release? | [4. Error tracking](<4. Centralized Error Tracking>) |
+| Frontend and backend disagree about what was sent | What actually crossed the wire? | [5. Network inspection](<5. Network Inspection Tools>) |
+| An endpoint that touches the database is slow | Is the time spent executing SQL or waiting for a connection? | [6. Query plans](<6. Database Query Plans and Slow-Query Evidence>) |
+| Something is wrong, but nobody knows how widespread it is | When did it start, and how far has it spread? | [7. Metrics](<7. Metrics and Time-Series Dashboards>) |
+| A request is slow, and it crosses several services | Where did the time go between services? | [8. Tracing](<8. Distributed Tracing>) |
+| CPU is high or the process stops responding | Which functions actually consume execution time? | [9. CPU profiler](<9. CPU Profilers and Flame Graphs>) |
+| Memory grows until the process restarts | Which objects stay alive, and what is holding them? | [10. Heap analysis](<10. Memory and Heap Analysis>) |
+| An AI-generated fix keeps failing | Does the assistant have the context it needs, and is the bug local at all? | [The Vibe Debugging Loop](<The Vibe Debugging Loop>) |
+| Nobody knows how a feature works, and there is no documentation | What does it do, provably, and how can it be rebuilt independently? | [Reverse Engineer a Feature](<Reverse Engineer a Feature>) |
 
 ## Serious Debugging Requires More Than One Kind of Evidence
 
 These tools overlap, but they are not interchangeable.
 
-A failing test reproduces the behavior. A debugger exposes one execution. Logs preserve a production operation. Error tracking groups failures by impact. Network inspection reveals the actual contract. Query plans explain database work. Metrics show the system-wide pattern. Tracing connects distributed latency. CPU profiles reveal expensive execution, and heap analysis exposes retained memory.
+A failing test reproduces the behavior. A debugger exposes one execution. Logs preserve a production operation. Error tracking groups failures by impact. Network inspection reveals the actual contract. Query plans explain database work. Metrics show the system-wide pattern. Tracing connects distributed latency. CPU profiles reveal expensive execution, and heap analysis exposes retained memory. The two workflows combine them: the vibe debugging loop feeds that evidence to an AI assistant, and reverse engineering uses it to rebuild a feature nobody documented.
 
 The common purpose is reducing uncertainty.
 
@@ -41,7 +67,7 @@ With the right tool, the explanation becomes testable.
 
 The query executed in forty milliseconds but waited five hundred for a connection. The request was sent twice. The consumer acknowledged the message before the transaction committed. One cache retained every user response. Serialization consumed more CPU than the business logic.
 
-Those observations led to smaller and more reliable fixes because the team is correcting measured behavior rather than nearby code.
+Those observations lead to smaller and more reliable fixes because the team is correcting measured behavior rather than nearby code.
 
 A serious software project does not need every expensive observability platform from its first day. It does need a deliberate way to reproduce failures, inspect execution, follow operations, measure system health, and understand resource usage.
 
