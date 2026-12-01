@@ -1,5 +1,7 @@
 # Metrics and Time-Series Dashboards
 
+> **Question it answers:** When did the problem start, how far has it spread, and is it getting worse?
+
 [Logs](<../3. Structured Logs With Correlation Identifiers>) explain individual events. Metrics reveal behavior across the complete system.
 
 Request rates, error percentages, latency percentiles, memory usage, CPU consumption, queue depth, [connection-pool saturation](<../6. Database Query Plans and Slow-Query Evidence>), and dependency timing show when a failure began and how widely it spread.
@@ -13,6 +15,21 @@ Percentiles matter because averages hide user pain. Most requests may complete q
 Metrics also help verify a fix. The error may disappear in local testing, but the production dashboard should show whether latency, saturation, retries, or failures actually changed after deployment.
 
 The strongest dashboards are designed around operational questions rather than visual completeness. I want to know whether the service is accepting work faster than it completes it, whether one dependency is consuming the latency budget, and whether resource usage grows with traffic in the way the design expects.
+
+## Example
+
+p95 latency per route in Prometheus, aggregated from histograms:
+
+```promql
+histogram_quantile(0.95,
+  sum by (le, route) (rate(http_request_duration_seconds_bucket[5m])))
+```
+
+## Watch For
+
+- **Start from a standard set.** RED for services (Rate, Errors, Duration) and USE for resources (Utilization, Saturation, Errors) cover most first questions.
+- **Keep label cardinality low.** User IDs, request IDs or raw URLs as labels create one time series per value and can overwhelm the metrics backend. That detail belongs in [logs](<../3. Structured Logs With Correlation Identifiers>) and [traces](<../8. Distributed Tracing>).
+- **Percentiles cannot be averaged.** Averaging each instance's p95 does not give the fleet's p95. Aggregate the histograms first, then compute the percentile, as in the example.
 
 ---
 
