@@ -1,5 +1,7 @@
 # Distributed Tracing
 
+> **Question it answers:** Where did the time go across services for this one operation?
+
 In a distributed system, one user request may cross several services before returning. Each service can appear healthy while the complete operation remains slow or fails.
 
 Distributed tracing connects those stages through one trace identity. Each database query, network request, queue operation, and internal function span becomes part of a timeline showing where time was spent and where the path ended.
@@ -17,6 +19,30 @@ Good trace instrumentation needs meaningful span names and attributes. A timelin
 Sampling requires thought as well. Recording every trace at high traffic may be expensive, while aggressive sampling may miss rare failures. Error traces, slow traces, and high-value operations may deserve different policies.
 
 Tracing does not replace [logs](<../3. Structured Logs With Correlation Identifiers>) or [metrics](<../7. Metrics and Time-Series Dashboards>). Metrics reveal that a problem exists, traces show where the operation spent its time, and logs explain detailed decisions inside the relevant spans.
+
+## Example
+
+A span named after the business operation, with safe attributes, using the OpenTelemetry API:
+
+```js
+const tracer = trace.getTracer("billing");
+
+await tracer.startActiveSpan("invoice.generate", async (span) => {
+  span.setAttribute("invoice.id", invoiceId);
+  span.setAttribute("organization.id", organizationId);
+  try {
+    return await generateInvoice(invoiceId);
+  } finally {
+    span.end();
+  }
+});
+```
+
+## Watch For
+
+- **Use OpenTelemetry.** It is the vendor-neutral standard for instrumentation, and most tracing backends accept its data, so switching vendors does not mean re-instrumenting.
+- **Queues break propagation unless you carry it.** HTTP passes trace context in the W3C `traceparent` header, but a message queue does not do it automatically. Put the context in message headers so the consumer's spans join or link to the producer's trace. It is the same problem the operation ID solves in [structured logs](<../3. Structured Logs With Correlation Identifiers>).
+- **Prefer tail-based sampling for rare failures.** Head-based sampling decides when a trace starts and can drop the one failure you need. Tail-based sampling decides after the trace completes, so it can keep every error and slow trace.
 
 ---
 
