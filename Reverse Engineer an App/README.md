@@ -215,6 +215,20 @@ For deterministic native functions, compare return values over a bounded input d
 
 For UI behavior, compare state transitions and emitted formats rather than pixel-perfect appearance unless visuals are part of the contract.
 
+### Report the boundary, not only the success
+
+The result should say what was inspected, what was inferred, what was tested and what remains unknown.
+
+Keep the target digest, app version, provider/tool versions, environment, evidence files, specification and test results together.
+
+If the implementation depends on an undocumented behavior, call that out before shipping.
+
+Reverse engineering is often described as *taking apart an app*.
+
+For engineering work, the more useful loop is narrower: inspect one authorized target, follow one behavior through evidence, write down a specification, implement independently and test against observable behavior.
+
+An AI agent can make that loop easier to navigate. The confidence still comes from the evidence and the tests.
+
 ## Stay Within Bounds
 
 Reverse engineering is a normal part of maintaining software, but it has limits worth stating plainly. I only take apart applications that my team owns, that we are licensed to inspect, or that we have explicit permission to analyze. I check license terms before decompiling third-party code, keep captured traffic and credentials out of shared notes, and work against a test environment or test accounts rather than live customer data whenever possible.
