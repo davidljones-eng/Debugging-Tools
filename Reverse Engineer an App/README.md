@@ -109,16 +109,28 @@ Once the external behavior is mapped and sketched, I follow one observed operati
 
 ### Choose an analysis path
 
-The documented static workflow does not execute the supplied application code. 
+Static analysis reads the application's code and artifacts without running them. Some questions need more than that.
 
 The question determines the path.
 - If the question is “which module handles this route?”, static analysis may be enough.
 - If it is “what exact request is sent after this click?”, we need an authorized runtime observation or capture.
-- If the question is about a native function, we need a supported provider and a disassembly-level trace.
+- If the question is about a native function, we need a disassembler that supports that binary and a disassembly-level trace.
+
+### Separate static structure from runtime behavior
+
+Static analysis can show that code contains a clipboard handler or that one module imports another. It cannot, on its own, prove which branch ran for a particular user action.
+
+Runtime capture can show an event or request occurred in one controlled run, but a missing event does not prove the code path is absent.
+
+*When runtime evidence is necessary, define a controlled scenario first:* application version, operating system, test data, exact action sequence, network restrictions and cleanup.
+
+Use a disposable account or environment. Do not attach a debugger or drive a third-party process outside the authorization boundary.
+
+Record what was not observed as unknown rather than filling the gap with model confidence.
 
 ### Analyze the smallest useful target
 
-- Ask for a summary or a specific module page from the saved Evidence, then trace only the modules related to the behavior under study.
+- Ask for a summary, or the analysis of one specific module, from the saved analysis results, then trace only the modules related to the behavior under study.
 - Do not send an entire bundle or an unbounded report to the model merely because an AI tool can produce it.
 
 ### Ask the agent to show its evidence trail
