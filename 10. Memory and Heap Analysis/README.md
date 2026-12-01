@@ -1,5 +1,7 @@
 # Memory and Heap Analysis
 
+> **Question it answers:** Which objects stay alive after they should be gone, and what is holding them?
+
 Memory problems are among the hardest failures to diagnose through ordinary [logs](<../3. Structured Logs With Correlation Identifiers>) because the allocation and the crash may be separated by hours.
 
 Heap snapshots, allocation profiles, and runtime memory statistics show which objects remain in memory, how they are connected, and which references prevent garbage collection.
@@ -17,6 +19,30 @@ Memory debugging also requires observing behavior over time. A snapshot from one
 Process restarts can hide memory problems operationally, but they do not remove the underlying risk. As traffic grows, the restart interval becomes shorter, latency becomes unstable during garbage collection, and users experience failures during termination.
 
 Heap analysis turns "the service uses too much memory" into a concrete question about which objects remain and who is still holding them.
+
+## Example
+
+Compare snapshots taken before and after a repeated workload. In Python:
+
+```python
+import tracemalloc
+
+tracemalloc.start()
+before = tracemalloc.take_snapshot()
+run_workload(times=1000)
+after = tracemalloc.take_snapshot()
+
+for stat in after.compare_to(before, "lineno")[:10]:
+    print(stat)  # the lines whose allocations kept growing
+```
+
+In Node, start with `node --inspect`, take a heap snapshot in Chrome DevTools, run the workload, take a second snapshot, and use the **Comparison** view sorted by size delta.
+
+## Watch For
+
+- **Snapshots pause the process.** A large heap can take seconds to write and may need about as much free memory again. Take snapshots from an instance removed from traffic.
+- **Snapshots contain whatever was in memory.** That includes tokens, personal data and request bodies. Treat a heap snapshot like production data: restrict who can open it, and delete it when the investigation ends.
+- **Separate garbage from leaks.** Compare snapshots after garbage collection. Chrome DevTools collects garbage before each snapshot; in other runtimes, force it first.
 
 ---
 
