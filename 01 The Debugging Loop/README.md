@@ -65,7 +65,7 @@ Best for: bugs that only show up under real load or in prod data. The AI talks t
 - Sentry AI features — error-message explanations and suggested fixes inline in stack traces
 - Datadog Bits AI — incident triage assistant
 
-## When Vibe Debugging Fails
+## When Debugging Fails
 
 The honest version. AI-driven debugging is fast on a narrow class of problems and bad on a wider one.
 
