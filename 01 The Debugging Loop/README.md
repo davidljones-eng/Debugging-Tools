@@ -1,4 +1,4 @@
-# The Vibe Debugging Loop
+# The Debugging Loop
 
 Coding has a loop. So does debugging. Done badly, it spirals. Done well, it closes in two or three turns.
 
