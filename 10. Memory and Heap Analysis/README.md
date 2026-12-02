@@ -46,4 +46,4 @@ In Node, start with `node --inspect`, take a heap snapshot in Chrome DevTools, r
 
 ---
 
-[← Previous: CPU Profilers and Flame Graphs](<../9. CPU Profilers and Flame Graphs>) · [Contents](../README.md#contents) · [Next: The Vibe Debugging Loop →](<../The Vibe Debugging Loop>)
+[← Previous: CPU Profilers and Flame Graphs](<../9. CPU Profilers and Flame Graphs>) · [Contents](../README.md#contents) · [Next: Reverse Engineer a Feature →](<../00 Reverse Engineer a Feature>)

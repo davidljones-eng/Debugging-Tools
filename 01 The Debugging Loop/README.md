@@ -15,7 +15,7 @@ Coding has a loop. So does debugging. Done badly, it spirals. Done well, it clos
    - The most recent diff in the affected area
    - One signal of production state: a [log line](<../3. Structured Logs With Correlation Identifiers>), a [query result](<../6. Database Query Plans and Slow-Query Evidence>), a screenshot
 
-4. ***You ask for an explanation before a fix***. Have the model walk through its theory. If the theory is wrong, you catch it before any code changes. If the theory is right, the patch is usually trivial. Asking the model to label each claim as observed, inferred, or unknown, as in [Reverse Engineer a Feature](<../Reverse Engineer a Feature>), makes a wrong theory easier to spot.
+4. ***You ask for an explanation before a fix***. Have the model walk through its theory. If the theory is wrong, you catch it before any code changes. If the theory is right, the patch is usually trivial. Asking the model to label each claim as observed, inferred, or unknown, as in [Reverse Engineer a Feature](<../00 Reverse Engineer a Feature>), makes a wrong theory easier to spot.
 
 5. ***You verify by running the [failing case](<../1. A Minimal Reproduction or Failing Test>) yourself***. Not "tests pass" — verify the actual flow. AI-generated fixes often pass tests by deleting the failing assertion.
 
@@ -97,4 +97,4 @@ https://vibecoding.app/vibe-debugging
 
 ---
 
-[← Previous: Memory and Heap Analysis](<../10. Memory and Heap Analysis>) · [Contents](../README.md#contents) · [Next: Reverse Engineer a Feature →](<../Reverse Engineer a Feature>)
+[← Previous: Reverse Engineer a Feature](<../00 Reverse Engineer a Feature>) · [Contents](../README.md#contents) · [Next: Context Engineering for Coding Agents →](<../02 Context Engineering for Coding Agents>)

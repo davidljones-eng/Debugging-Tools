@@ -280,4 +280,4 @@ An AI agent can make that loop easier to navigate. The confidence still comes fr
 
 ---
 
-[← Previous: The Vibe Debugging Loop](<../The Vibe Debugging Loop>) · [Contents](../README.md#contents)
+[← Previous: Memory and Heap Analysis](<../10. Memory and Heap Analysis>) · [Contents](../README.md#contents) · [Next: The Vibe Debugging Loop →](<../01 The Debugging Loop>)
