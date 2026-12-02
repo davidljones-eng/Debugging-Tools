@@ -54,7 +54,7 @@ Best for: code you are still actively shipping. The AI sees the file, the diff, 
 
 - Cursor — chat panel pulls in selected code and stack traces; the Composer can edit across files based on a single debug prompt.
 - Claude Code — terminal-based, stronger on long investigations and reading large files in context.
-- Windsurf — agent-driven, runs commands and reads logs without prompting.
+- Devin — agent-driven, runs commands and reads logs without prompting.
 
 **Production triage**
 
