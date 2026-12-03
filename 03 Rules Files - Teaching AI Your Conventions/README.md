@@ -10,6 +10,44 @@ A rules file is a plain Markdown file in the repository that the coding agent lo
 
 Because the file lives in the repository, it is versioned, reviewed, and shared like any other code. Everyone on the team, and every agent session, works from the same conventions.
 
+## What to Include in Rules Files
+
+**Always include:**
+
+- Tech stack and versions
+- File organization conventions
+- Naming patterns
+- Error handling approach
+- Testing expectations
+
+**Context-dependent:**
+
+- Current sprint/focus area
+- Known issues or workarounds
+- Integration patterns
+- Security requirements
+
+**Don't include:**
+
+- Obvious things ("write clean code")
+- Frequently changing information
+- Personal preferences that don't affect output
+
+The goal is to give AI the context it needs to make decisions that align with your project's conventions, without overwhelming it with irrelevant detail.
+
+## What Belongs in It
+
+- **Commands.** How to install, build, run the tests, and run a single test. The agent cannot verify its own work if it does not know how to run it.
+- **Conventions the code does not make obvious.** Naming, error handling, where new files go, which library to use for a common job.
+- **Boundaries.** Directories that are generated, files that must never be edited by hand, and changes that need a human decision.
+- **Corrections that keep recurring.** If I have told the agent the same thing twice, it belongs in the file.
+
+## What to Leave Out
+
+- **Anything the agent can read from the code.** Restating the folder structure or the framework in prose spends context and goes stale.
+- **General advice.** "Write clean code" and "be careful" do not change behavior. A rule should be specific enough that a reviewer could tell whether it was followed.
+- **Long documentation.** Link to it, or move it into a scoped rule or a skill that loads only when relevant.
+
 ### Cursor: .cursor/rules/
 
 Cursor deprecated the old `.cursorrules` file in favor of a `.cursor/rules/` directory containing multiple `.mdc` files. This change provides better organization: you can have separate files for different concerns.
@@ -81,44 +119,6 @@ Working on the reporting module. Key files:
 ### Windsurf: .windsurfrules
 
 Windsurf (rebranded to Devin Desktop in June 2026) uses `.windsurfrules`: similar format to Cursor's approach.
-
-## What to Include in Rules Files
-
-**Always include:**
-
-- Tech stack and versions
-- File organization conventions
-- Naming patterns
-- Error handling approach
-- Testing expectations
-
-**Context-dependent:**
-
-- Current sprint/focus area
-- Known issues or workarounds
-- Integration patterns
-- Security requirements
-
-**Don't include:**
-
-- Obvious things ("write clean code")
-- Frequently changing information
-- Personal preferences that don't affect output
-
-The goal is to give AI the context it needs to make decisions that align with your project's conventions, without overwhelming it with irrelevant detail.
-
-## What Belongs in It
-
-- **Commands.** How to install, build, run the tests, and run a single test. The agent cannot verify its own work if it does not know how to run it.
-- **Conventions the code does not make obvious.** Naming, error handling, where new files go, which library to use for a common job.
-- **Boundaries.** Directories that are generated, files that must never be edited by hand, and changes that need a human decision.
-- **Corrections that keep recurring.** If I have told the agent the same thing twice, it belongs in the file.
-
-## What to Leave Out
-
-- **Anything the agent can read from the code.** Restating the folder structure or the framework in prose spends context and goes stale.
-- **General advice.** "Write clean code" and "be careful" do not change behavior. A rule should be specific enough that a reviewer could tell whether it was followed.
-- **Long documentation.** Link to it, or move it into a scoped rule or a skill that loads only when relevant.
 
 ## Build It Up Iteratively
 
