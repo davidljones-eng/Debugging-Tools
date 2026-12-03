@@ -20,6 +20,16 @@ More context is not better context. A large paste of unrelated files dilutes the
 
 When a session has gone through several failed fixes, I start a fresh one and give it a short summary of what is known: what was observed, what was ruled out, and what is still unknown.
 
+## Context Interfaces
+
+I couldn't really find an established term for what I'd call **context interfaces**: Descriptions for the LLM of how it can get even more context, should it decide to.
+
+- **Tools**: Built-in capabilities like calling bash commands, searching files, etc.
+- **MCP Servers**: Custom programs or scripts that run on your machine (or on a server) and give the agent access to data sources and other actions.
+- **Skills**: These newest entrants into coding context engineering are descriptions of additional resources, instructions, documentation, scripts, etc. that the LLM can load on demand when it thinks it's relevant for the task at hand.
+
+The more of these you configure, the more space they take up in the context. So it's prudent to think strategically about what context interfaces are necessary for a particular task.
+
 ## Make the Agent Show Its Reasoning
 
 Before any code changes, I ask the agent to explain its theory and label each claim as observed, inferred, or unknown. A wrong theory is cheap to correct in prose and expensive to correct in a diff. This is the same step that keeps [the debugging loop](<../01 The Debugging Loop>) short.
@@ -27,6 +37,17 @@ Before any code changes, I ask the agent to explain its theory and label each cl
 ## Verify Outside the Agent
 
 The agent's report that a fix works is not evidence. Run the failing case yourself, check the logs or [metrics](<../7. Metrics and Time-Series Dashboards>) that showed the original problem, and confirm the behavior changed for the reason the agent claimed.
+
+## Sharing Context Configurations
+
+Instruction files, tools, MCP servers, and skills are only the foundation. The actual work is still human: filling them with reasonable context. It takes quite a bit of time to build up a good setup, because you have to use a configuration for a while to be able to say if it's working well or not - there are no unit tests for context engineering. Therefore, people are keen to share good setups with each other.
+
+Challenges for sharing:
+
+- The context of the sharer and the receiver has to be as similar as possible - it works a lot better inside of a team than between strangers on the internet
+- There is a tendency to overengineer the context with unnecessary, copied & pasted instructions up front, in my experience it's best to build this up iteratively
+- Different experience levels might need different rules and instructions
+- If you have low awareness of what's in your context because you copied a lot from a stranger, you might inadvertently repeat instructions or contradict existing ones, or blame the poor coding agent for being useless when it's just following *your* instructions
 
 ## The Principle
 
