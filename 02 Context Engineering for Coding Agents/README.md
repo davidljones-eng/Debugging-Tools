@@ -30,6 +30,89 @@ I couldn't really find an established term for what I'd call **context interface
 
 The more of these you configure, the more space they take up in the context. So it's prudent to think strategically about what context interfaces are necessary for a particular task.
 
+### Example: Claude Code
+
+This is how Claude Code's context configuration features looked as of January 2026. For each one: what it holds, who decides when it loads, when to reach for it, and what other coding assistants offer.
+
+#### [CLAUDE.md](https://code.claude.com/docs/en/memory)
+
+- **What:** Guidance
+- **Who decides to load:** Claude Code - Always used at start of a session
+- **When to use:** For most frequently repeated general conventions that apply to the whole project
+- **Example use cases:**
+  - "we use yarn, not npm"
+  - "don't forget to activate the virtual environment before running anything"
+  - "when we refactor, we don't care about backwards compatibility"
+- **Other coding assistants:** Basically all coding assistants have this feature of a main "rules file"; There are attempts to standardise it as [`AGENTS.md`](https://agents.md/)
+
+#### [Rules](https://code.claude.com/docs/en/memory)
+
+- **What:** Guidance
+- **Who decides to load:** Claude Code, when files at the configured paths have been loaded
+- **When to use:** Helps organise and modularise guidance, and therefore limit size of the always loaded CLAUDE.md. Rules can be scoped to files (e.g. \*.ts for all TypeScript files), which means they will then only be loaded when relevant.
+- **Example use cases:** "When writing bash scripts, variables should be referred to as ${var} not $var." paths: \*\*/\*.sh
+- **Other coding assistants:** More and more coding assistants allow this path-based rules configuration, e.g. GH Copilot and Cursor
+
+#### [Slash commands](https://code.claude.com/docs/en/slash-commands)
+
+- **What:** Instructions
+- **Who decides to load:** Human
+- **When to use:** Common tasks (review, commit, test, …) that you have a specific longer prompt, and that you want to trigger yourself, inside the main context<br>*DEPRECATED in Claude Code, superceded by Skills*
+- **Example use cases:** `/code-review` · `/e2e-test` · `/prep-commit`
+- **Other coding assistants:** Common feature, e.g. GH Copilot and Cursor
+
+#### [Skills](https://code.claude.com/docs/en/skills)
+
+- **What:** Guidance, instructions, documentation, scripts, …
+- **Who decides to load:** LLM (based on skill description) or Human
+- **When to use:** In its simplest form, this is for guidance or instructions that you only want to "lazy load" when relevant for the task at hand. But you can put whatever additional resources and scripts you want into a skill's folder, and reference them from the main `SKILL.md` to be loaded.
+- **Example use cases:**
+  - JIRA access (skill e.g. describes how agent can use CLI to access JIRA)
+  - "Conventions to follow for React components"
+  - "How to integrate the XYZ API"
+- **Other coding assistants:** Cursor's "Apply intelligently" rules were always a bit like this, but they're now also switching to Claude Code style Skills
+
+#### [Subagents](https://code.claude.com/docs/en/sub-agents)
+
+- **What:** Instructions + Configuration of model and set of available tools; Will run in its own context window, can be parallelised
+- **Who decides to load:** LLM or Human
+- **When to use:**
+  - Common larger tasks that are suitable for and worth running in their own context for efficiency (to improve results with more intentional context), or to reduce costs).
+  - Tasks for which you usually want to use a model other than your default model
+  - Tasks that need specific tools / MCP servers that you don't want to always have available in your default context
+  - Orchestratable workflows
+- **Example use cases:**
+  - Create an E2E test for everything that was just built
+  - Code review done by a separate context and with a different model to give you a "second opinion" without the baggage of your original session
+  - subagents are foundational for swarm experiments like claude-flow or Gas Town
+- **Other coding assistants:** [Roo Code has had subagents for quite a while](https://martinfowler.com/articles/pushing-ai-autonomy.html#MultipleAgents), they call them "modes"; [Cursor just got them](https://cursor.com/docs/context/subagents); [GH Copilot allows agent configuration](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/coding-agent/create-custom-agents), but they can only be triggered by humans for now
+
+#### [MCP Servers](https://code.claude.com/docs/en/mcp)
+
+- **What:** A program that runs on your machine (or on a server) and gives the agent access to data sources and other actions via the Model Context Protocol
+- **Who decides to load:** LLM
+- **When to use:** Use when you want to give your agent access to an API, or to a tool running on your machine. Think of it as a script on your machine with lots of options, and those options are exposed to the agent in a structured way. Once the LLM decides to call this, the tool call itself is usually a deterministic thing. There is a trend now to supercede some MCP server functionality with skills that describe how to use scripts and CLIs.
+- **Example use cases:** JIRA access (MCP server that can execute API calls to Atlassian) · Browser navigation (e.g. Playwright MCP) · Access to a knowledge base on your machine
+- **Other coding assistants:** All common coding assistants support MCP servers at this point
+
+#### [Hooks](https://code.claude.com/docs/en/hooks-guide)
+
+- **What:** Scripts
+- **Who decides to load:** Claude Code lifecycle events
+- **When to use:** When you want something to happen deterministically every single time you edit a file, execute a command, call an MCP server, etc.
+- **Example use cases:**
+  - Custom notifications
+  - After every file edit, check if it's a JS file and if so, then run prettier on it
+  - Claude Code observability use cases, like logging all executed commands somewhere
+- **Other coding assistants:** Hooks are a feature that is still quite rare. Cursor has just started supporting them.
+
+#### [Plugins](https://code.claude.com/docs/en/plugins)
+
+- **What:** A way to distribute all or any of these things
+- **Example use cases:** Distribute a common set of commands, skills and hooks to teams in an organisation
+
+This is quite a long list! However, we're in a "storming" phase right now and will surely converge on a simpler set of features. I expect e.g. Skills to not only absorb slash commands, but also rules, which would reduce this list by two entries.
+
 ## Make the Agent Show Its Reasoning
 
 Before any code changes, I ask the agent to explain its theory and label each claim as observed, inferred, or unknown. A wrong theory is cheap to correct in prose and expensive to correct in a diff. This is the same step that keeps [the debugging loop](<../01 The Debugging Loop>) short.
@@ -52,6 +135,8 @@ Challenges for sharing:
 ## The Principle
 
 An agent is only as reliable as the evidence it is given. Curate that evidence deliberately, keep it small and current, and check the result against the system rather than against the agent's confidence.
+
+https://martinfowler.com/articles/exploring-gen-ai/context-engineering-coding-agents.html
 
 ---
 
