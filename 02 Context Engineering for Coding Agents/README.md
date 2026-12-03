@@ -140,4 +140,4 @@ https://martinfowler.com/articles/exploring-gen-ai/context-engineering-coding-ag
 
 ---
 
-[← Previous: The Vibe Debugging Loop](<../01 The Debugging Loop>) · [Contents](../README.md#contents)
+[← Previous: The Vibe Debugging Loop](<../01 The Debugging Loop>) · [Contents](../README.md#contents) · [Next: Rules Files: Teaching AI Your Conventions →](<../03 Rules Files - Teaching AI Your Conventions>)

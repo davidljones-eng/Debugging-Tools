@@ -29,11 +29,12 @@ No single tool explains the complete system. The value comes from knowing which 
 
 ### Workflows
 
-Three workflows that put the tools to work on a particular kind of problem:
+Four workflows that put the tools to work on a particular kind of problem:
 
 - [Reverse Engineer a Feature](<00 Reverse Engineer a Feature>): taking one undocumented behavior from observation to a tested, independent implementation.
 - [The Vibe Debugging Loop](<01 The Debugging Loop>): debugging AI-generated code with an AI assistant without getting stuck in a loop of failed fixes.
 - [Context Engineering for Coding Agents](<02 Context Engineering for Coding Agents>): deciding what a coding agent sees, so its fixes rest on evidence instead of guesses.
+- [Rules Files: Teaching AI Your Conventions](<03 Rules Files - Teaching AI Your Conventions>): writing project conventions down once, so a coding agent stops repeating mistakes the team already corrected.
 
 ## Which Tool Answers Which Question
 
@@ -54,6 +55,7 @@ Start from the symptom in front of you, then reach for the tool that produces th
 | Nobody knows how a feature works, and there is no documentation | What does it do, provably, and how can it be rebuilt independently? | [Reverse Engineer a Feature](<00 Reverse Engineer a Feature>) |
 | An AI-generated fix keeps failing | Does the assistant have the context it needs, and is the bug local at all? | [The Vibe Debugging Loop](<01 The Debugging Loop>) |
 | A coding agent keeps producing plausible but wrong fixes | What does the agent need to see, and what should it not see? | [Context Engineering for Coding Agents](<02 Context Engineering for Coding Agents>) |
+| A coding agent keeps breaking the same project convention | Which conventions does the agent need written down, and are they still accurate? | [Rules Files](<03 Rules Files - Teaching AI Your Conventions>) |
 
 ## Serious Debugging Requires More Than One Kind of Evidence
 
