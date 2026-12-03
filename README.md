@@ -32,6 +32,7 @@ No single tool explains the complete system. The value comes from knowing which 
 Five workflows that put the tools to work on a particular kind of problem:
 
 - [The Ralph Playbook](<0 The Ralph Playbook>): running a coding agent in a loop, one task per fresh context, with tests and checks to reject bad work.
+  - [A Structured Workflow](<0 The Ralph Playbook/A Structured Workflow>): building a full-stack app with AI through a foundation, rules, a plan, vertical slices, and documentation.
 - [Reverse Engineer a Feature](<00 Reverse Engineer a Feature>): taking one undocumented behavior from observation to a tested, independent implementation.
 - [The Vibe Debugging Loop](<01 The Debugging Loop>): debugging AI-generated code with an AI assistant without getting stuck in a loop of failed fixes.
 - [Context Engineering for Coding Agents](<02 Context Engineering for Coding Agents>): deciding what a coding agent sees, so its fixes rest on evidence instead of guesses.
@@ -58,6 +59,7 @@ Start from the symptom in front of you, then reach for the tool that produces th
 | An AI-generated fix keeps failing | Does the assistant have the context it needs, and is the bug local at all? | [The Vibe Debugging Loop](<01 The Debugging Loop>) |
 | A coding agent keeps producing plausible but wrong fixes | What does the agent need to see, and what should it not see? | [Context Engineering for Coding Agents](<02 Context Engineering for Coding Agents>) |
 | A coding agent keeps breaking the same project convention | Which conventions does the agent need written down, and are they still accurate? | [Rules Files](<03 Rules Files - Teaching AI Your Conventions>) |
+| An AI-built app grows, and new features stop fitting together | Is there a plan, and is each feature built and documented end to end before the next? | [A Structured Workflow](<0 The Ralph Playbook/A Structured Workflow>) |
 
 ## Serious Debugging Requires More Than One Kind of Evidence
 

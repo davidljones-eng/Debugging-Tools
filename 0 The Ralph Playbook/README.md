@@ -61,6 +61,8 @@ Building mode runs the agent without permission prompts. That means the sandbox 
 
 Ralph works best for greenfield projects with clear specs and strong automated checks. Huntley expects it to get a project about ninety percent of the way, and he would not point it at an existing codebase. For a brownfield project, [Reverse Engineer a Feature](<../00 Reverse Engineer a Feature>) is a better starting point: turn the existing behavior into specs before any loop builds on them.
 
+[A Structured Workflow](<A Structured Workflow>) covers the same ground with a person in the loop: a solid foundation, written rules, a requirements document and plan, and one vertical slice at a time.
+
 ## The Principle
 
 An autonomous loop is only as trustworthy as the checks that can stop it. Write specs a stranger could follow, make bad work fail fast, and tune the loop from the outside instead of hoping the model gets it right.
