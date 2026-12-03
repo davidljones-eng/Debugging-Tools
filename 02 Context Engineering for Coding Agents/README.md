@@ -14,11 +14,66 @@ The useful context for a coding task usually falls into a few kinds:
 - **The recent change**. The diff that most likely introduced the problem.
 - **The project's standing rules**. Build and test commands, conventions, and the things that must never change. These belong in a persistent instructions file the agent reads at the start of every session, not in each prompt.
 
+## The Components of Good Context
+
+### 1. Project Documentation That AI Can Read
+
+If you want AI to understand your architecture, write it down. Not for humans, for AI.
+
+```text
+# Architecture Overview
+
+## Data Flow
+1. User action triggers API call from React component
+2. API route validates input with Zod schema
+3. Service layer handles business logic
+4. Repository layer interacts with database
+5. Response returns through the same chain
+
+## Key Patterns
+- All async operations use try/catch with AppError
+- User context available via useAuth() hook
+- Database transactions for multi-step operations
+```
+
+### 2. Type Definitions and Schemas
+
+TypeScript interfaces and Zod schemas are gold for AI. They constrain what's possible and make intent explicit.
+
+```text
+// This gives AI everything it needs
+interface CreateProjectInput {
+  name: string;           // 3-50 characters
+  description?: string;   // Max 500 characters
+  teamId: string;         // UUID of owning team
+  visibility: 'private' | 'team' | 'public';
+}
+```
+
+### 3. Example Code That Demonstrates Patterns
+
+When using specific APIs or frameworks, paste relevant documentation directly into the context window. Or better: reference existing code that does it right.
+
+```text
+@/services/user-service.ts: this file shows our standard service pattern.
+Create a similar service for projects.
+```
+
 ## What to Leave Out
 
 More context is not better context. A large paste of unrelated files dilutes the signal and invites the agent to "fix" code that was never broken. Old conversation turns full of failed attempts are especially harmful: the agent keeps building on theories that were already disproven.
 
 When a session has gone through several failed fixes, I start a fresh one and give it a short summary of what is known: what was observed, what was ruled out, and what is still unknown.
+
+## Context Window Management
+
+AI context windows are large but not infinite. Be strategic:
+
+- **Include:** Directly relevant files, type definitions, the specific code you're modifying
+- **Exclude:** Entire codebases, unrelated modules, verbose logs
+- **Reference:** Use @file mentions to pull in specific files rather than pasting everything
+
+Cursor and Claude Code both handle this well: they're designed to pull relevant context automatically. But explicit references help when the AI misses something.
 
 ## Context Interfaces
 
