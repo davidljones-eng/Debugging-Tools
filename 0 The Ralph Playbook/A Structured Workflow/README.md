@@ -48,7 +48,9 @@ In Cursor, rules live in a `.cursor/rules/` directory, with separate files for g
 
 Rules, plans, and READMEs are living documents. Periodically hand them back to the model and ask it to review them for breadth and clarity, using the past chat sessions as context as well - reminding it that they exist to serve as context for AI-assisted coding.
 
-[placeholder]
+A lot of time this just means asking the LLM something like:
+
+> Can you review for breadth and clarity and think of a few ways it could be improved, if necessary. Remember, these documents are to be used as context for AI-assisted coding workflows.
 
 ## Step 3: Define the What and the How
 
