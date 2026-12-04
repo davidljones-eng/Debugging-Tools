@@ -30,7 +30,19 @@ This is the same practice described in [Rules Files: Teaching AI Your Convention
 
 The key here is to provide structured context for the LLM so that it doesn't have to rely on broader knowledge. What does that mean exactly? It means telling the LLM about the current project and template you'll be building on, what conventions it should use, and how it should deal with common issues.
 
-In Cursor, rules live in a `.cursor/rules/` directory, with separate files for general style and for project-specific topics such as conventions, server operations, and authentication. Some rules are reusable thinking strategies, rather than project facts, that you can manually reference in chat windows. [insert example here]
+In Cursor, rules live in a `.cursor/rules/` directory, with separate files for general style and for project-specific topics such as conventions, server operations, and authentication. Some rules are reusable thinking strategies, rather than project facts, that you can manually reference in chat windows. For example, I often like telling the LLM to "think about 3 different strategies/approaches, pick the best one, and give your rationale for why you chose it." So I created a rule for it, `7-possible-solutions-thinking.mdc`, and I pass it in whenever I want to use it, saving myself from typing the same thing over and over.
+
+```text
+.cursor/rules/
+  1-wasp-overview.mdc
+  2-project-conventions.mdc
+  3-database-operations.mdc
+  4-authentication.mdc
+  5-frontend-styling.mdc
+  6-advanced-troubleshooting.mdc
+  7-possible-solutions-thinking.mdc
+  8-deployment.mdc
+```
 
 ### Let the AI Critique the Workflow
 
