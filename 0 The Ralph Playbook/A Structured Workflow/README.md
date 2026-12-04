@@ -46,7 +46,9 @@ In Cursor, rules live in a `.cursor/rules/` directory, with separate files for g
 
 ### Let the AI Critique the Workflow
 
-Rules, plans, and READMEs are living documents. Periodically hand them back to the model and ask it to review them for breadth and clarity, reminding it that they exist to serve as context for AI-assisted coding. The model is often good at spotting gaps in instructions written for a model.
+Rules, plans, and READMEs are living documents. Periodically hand them back to the model and ask it to review them for breadth and clarity, using the past chat sessions as context as well - reminding it that they exist to serve as context for AI-assisted coding.
+
+[placeholder]
 
 ## Step 3: Define the What and the How
 
