@@ -18,11 +18,17 @@ Component libraries and templates are great ways to give the LLM a known foundat
 
 When the framework handles server setup, routing, and authentication, the model can spend its effort on business logic. A central configuration file helps even more. In Wasp, `main.wasp` declares the app's authentication methods, routes, pages, queries, and actions in one place-a main config file, so the model has a single source of truth to check before it guesses; the LLM can always reference it to see how the app is defined as it builds new features.
 
-
-
 ## Step 2: Teach the AI With Rules
 
-Build something first. Each time the model misses the same expectation more than once, write a rule for it. This is the same practice described in [Rules Files: Teaching AI Your Conventions](<../../03 Rules Files - Teaching AI Your Conventions>).
+To arrive at a solid set of rules you need to:
+
+1. Start building something
+2. Each time the model misses the same expectation more than once, write a rule for it
+3. Constantly ask the LLM to help you improve your workflow
+
+This is the same practice described in [Rules Files: Teaching AI Your Conventions](<../../03 Rules Files - Teaching AI Your Conventions>).
+
+The key here is to provide structured context for the LLM so that it doesn't have to rely on broader knowledge. What does that mean exactly? It means telling the LLM about the current project and template you'll be building on, what conventions it should use, and how it should deal with common issues.
 
 In Cursor, rules live in a `.cursor/rules/` directory, with separate files for general style and for project-specific topics such as conventions, server operations, and authentication. Some rules are reusable thinking strategies rather than project facts. One example asks the model to consider three possible solutions, pick the best one, and explain why.
 
