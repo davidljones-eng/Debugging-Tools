@@ -14,7 +14,11 @@ Do not ask the model to glue a full stack together from scratch. Start from some
 - **Boilerplate templates** for a working project structure
 - **Full-stack frameworks with batteries included**, such as Wasp for React, Node.js, and Prisma, or Laravel for PHP
 
-When the framework handles server setup, routing, and authentication, the model can spend its effort on business logic. A central configuration file helps even more. In Wasp, `main.wasp` declares the app's authentication methods, routes, pages, queries, and actions in one place, so the model has a single source of truth to check before it guesses.
+Component libraries and templates are great ways to give the LLM a known foundation to build upon. It also takes the guess work out of styling and helps those styles be consistent as the app grows.
+
+When the framework handles server setup, routing, and authentication, the model can spend its effort on business logic. A central configuration file helps even more. In Wasp, `main.wasp` declares the app's authentication methods, routes, pages, queries, and actions in one place-a main config file, so the model has a single source of truth to check before it guesses; the LLM can always reference it to see how the app is defined as it builds new features.
+
+
 
 ## Step 2: Teach the AI With Rules
 
