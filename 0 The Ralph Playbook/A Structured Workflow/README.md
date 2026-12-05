@@ -82,14 +82,16 @@ A lot of time this just means asking the LLM something like:
 
 ## Step 3: Define the What and the How
 
-***Get the Requirement Clear in Your Own Head***
+***Get the Requirements Clear in Your Own Head***
 
 Before a project starts, I make sure that I understand what I’m building - System Design. Then I have the model produce two documents:
 
 1. **A product requirements document (PRD).** What the app does, how it should look and behave, and guidelines for implementing it.
 2. **An implementation plan.** A phased, step-by-step guide that builds the PRD using vertical slices.
 
-The PRD can be rough, one file that explains the idea of the product or task. It just has to be clear enough that an agent builds the thing I meant instead of some thing it guessed. If I can’t write that file, I’m not ready to prompt anything yet. 
+### The PRD
+
+The PRD can start out rough, one file that explains the idea of the product or task. It just has to be clear enough that an agent builds the thing I meant instead of some thing it guessed. If I can’t write that file, I’m not ready to prompt anything yet. 
 
 ```markdown
 # PRD: Invoice Export (rough)
@@ -113,7 +115,76 @@ Performance, browser support, backwards compatibility, budget
 Things I can't decide yet
 ```
 
-Ask the model to consider a few different plan structures, choose one, and justify the choice. Then have it review both documents for redundancy and gaps. The plan is a living document: when a new feature idea comes up, ask the model where it fits in the plan, and update the plan rather than bolting the feature on.
+***Brainstorm with the LLM first (Simple Talk)***
+
+Before any module or task, I talk it through with the model. What are the possible approaches? Which edge case am I missing? What breaks if the data shape changes later?
+
+A short conversation costs almost nothing. An hour of the agent confidently building the wrong version costs a lot more.
+
+Let’s say I’m adding pagination to a blog listing page.
+
+I could immediately ask the agent to implement it. But first, I’d discuss a few questions:
+
+- Should pagination happen on the server or in the browser?
+- What should happen when someone opens page 5 directly?
+- How should the page behave if there are no more results?
+- What happens when a user changes a filter while viewing page 4?
+
+These questions help me understand the choices before the agent starts making them.
+
+I don’t need a long discussion for every task. I just want to catch the decisions that could become expensive to change later.
+
+***Take the model's suggestions, then go check them yourself***
+
+Models often suggest an easier way to build something than the one I had in mind.
+
+During that discussion, the model often suggests an easier way to build the feature. I take those seriously. Sometimes its idea is simpler than mine.
+
+But models are wrong sometimes, and they’re wrong in exactly the same confident tone they use when they’re right.
+
+So when a suggestion matters (a library choice, an API that may have changed, anything security-related) I go and research it manually in the official docs, GitHub issues, or the changelog.
+
+I treat it like a smart colleague who hasn’t read the docs for the latest version: usually right, but worth checking.
+
+### Why the Implementation Plan matters more than the prompt
+
+***Plan first, but only when it’s worth planning***
+
+For any feature, critical change, or complex task, I make the agent write a proper plan before it writes code.
+
+For small stuff, I skip it. Changing a button colour or renaming a label doesn’t need a plan. Planning there is just a waste of time, and a bit of ceremony for the sake of feeling organised.
+
+The tricky part is the middle: tasks that look small and turn out not to be. I don’t have a clean rule for those yet, honestly.
+
+I usually ask myself one question: If the agent gets this wrong, how expensive will it be to fix?
+
+If the answer is “a few minutes,” I probably don’t need a formal plan.
+
+If the task touches authentication, database changes, shared components, or several parts of the application, I want to see the approach first.
+
+Consider a request to add a simple profile field. The UI change might be small, but the work could also involve a database schema, API validation, permissions, and existing forms.
+
+That’s when I stop treating the task as a simple UI change and ask for a plan.
+
+***Read the plan properly, and replan (sometimes five times)***
+
+The agent works from the plan. Whatever is wrong in the plan ends up in the code, just faster. So I read it properly, and if any point can be improved, I ask for a replan. Ask the model to consider a few different plan structures, choose one, and justify the choice. Sometimes that takes three to five rounds.
+
+I also question it directly:
+
+- Why this library instead of that one?
+- Why this architecture and not the simpler one?
+- Why this strategy for caching, or auth, or state?
+
+Sometimes the answer teaches me something, because the agent’s approach is genuinely better than what I’d have picked.
+
+Sometimes it’s the reverse, and the question exposes a weak spot.
+
+Either way I understand the code before it exists, which is a slightly strange sentence to write, but that’s what it feels like.
+
+### MOST IMPORTANTLY
+
+Have the agent review both documents for redundancy and gaps. The plan combination is a living document: when a new feature idea comes up, ask the model where it fits in the plan, and update the plan rather than bolting the feature on.
 
 ## Step 4: Build in Vertical Slices
 
