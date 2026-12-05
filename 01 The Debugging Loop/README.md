@@ -71,15 +71,19 @@ They are not the same architecture. The useful pattern is deeper: AI engineering
 - measure what happened and
 - improve the program around the model
 
-The prompt is becoming one parameter inside a larger program
+### The Prompt Is Becoming One Parameter Inside a Larger Program
+
 A one-shot application has a small control surface:
 
+```text
 Task → Prompt → Model → Result
+```
 
 This is perfectly reasonable for bounded work. It becomes fragile when the task needs multiple stages, external information, real actions, verification, or recovery after a bad intermediate decision.
 
 A production-shaped AI system looks more like this:
 
+```text
  Task
   ↓
 Program / Planner
@@ -95,6 +99,7 @@ Evaluator
 Retry, Repair, or Optimize
   ↓
 Result
+```
 
 Now a bad result can have several causes.
 
