@@ -22,7 +22,31 @@ When the framework handles server setup, routing, and authentication, the model 
 
 Every project gets an instruction file the agent reads at the start of a session. Claude Code reads CLAUDE.md. A lot of other coding agents read AGENTS.md. This is where the rules go that I’m tired of repeating in every chat. A trimmed example of the kind of thing I put in there:
 
-[placeholder]
+```markdown
+## Project
+Next.js (App Router), TypeScript in strict mode, Postgres via Prisma.
+
+## Commands
+- npm run dev
+- npm run test
+- npm run lint
+
+## Rules
+- Do not install new packages without asking me first.
+- Do not touch anything inside /legacy.
+- Read the docs/ folder before starting any new feature.
+- Ask before changing the database schema.
+
+## Style
+- Server components by default. Client components only when needed.
+
+## Rules
+- Read /docs/<current-phase>/ before starting any task.
+- Plan before implementing any feature. Wait for approval.
+- After implementing, list every file you changed and why.
+- Ask before adding a new dependency.
+- Never deploy, push to main, or touch .env files.
+```
 
 To arrive at a solid set of rules you need to:
 
