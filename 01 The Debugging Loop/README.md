@@ -185,6 +185,64 @@ That result is narrower than "automatic prompts beat humans." The more important
 
 **once instructions and demonstrations become parameters of a multi-stage program, improvement becomes a search problem over the system rather than a writing exercise over one string.**
 
+### STORM Shows That Program Structure Comes Before Optimization
+
+Optimization cannot rescue a badly shaped workflow.
+
+Stanford's [STORM](https://arxiv.org/abs/2402.14207) is useful here because it tackles program structure rather than prompt search.
+
+Instead of asking one model to research a topic and write a long article in one pass, STORM separates the pre-writing work.
+
+*It discovers different perspectives, uses those perspectives to drive source-grounded questioning, curates the collected material into an outline and then generates the article.*
+
+The paper reports a 25 percentage-point absolute improvement in organization and a 10-point improvement in breadth over its outline-driven retrieval baseline.
+
+The [STORM repository](https://github.com/stanford-oval/storm) is equally important about the boundary: the generated articles are not publication-ready and often need substantial editing.
+
+The transferable lesson is not *"use more agents"*.
+
+It is that **decomposition creates separate places to control context, evidence, failure handling and evaluation**.
+
+Before we optimize a workflow, we need a workflow whose stages correspond to real failure modes.
+
+### GEPA Learns From Execution Trajectories, Not Only Scalar Scores
+
+A scalar evaluator can tell us that a run was mediocre.
+
+It does not necessarily tell us why.
+
+A real execution can leave behind much richer evidence:
+
+```text
+input
+  ↓
+retrieval choice
+  ↓
+reasoning
+  ↓
+tool call
+  ↓
+tool result
+  ↓
+constraint failure
+  ↓
+final output
+```
+
+[GEPA](https://arxiv.org/abs/2507.19457), published in July 2025, uses this richer signal. GEPA stands for Genetic-Pareto.
+
+> *It samples execution trajectories, reflects on them in natural language, proposes prompt changes, evaluates the candidates and uses a Pareto frontier to preserve complementary strategies.*
+
+In the [GEPA paper](https://arxiv.org/abs/2507.19457)'s six evaluated tasks, GEPA outperformed GRPO by 6% on average while using up to 35 times fewer rollouts. It also reported more than 10% improvement over MIPROv2 in its comparison, including a 12% accuracy gain on AIME-2025.
+
+The production interpretation needs one important boundary:
+
+***GEPA is an optimizer over observed trajectories. It is not a reason to let a live production agent rewrite itself after every user request.***
+
+We still need an evaluation set, an optimization budget, versioned candidates, held-out validation and a promotion gate before a newly optimized program replaces the current one.
+
+That distinction separates useful self-improvement from uncontrolled self-modification.
+
 ## Debugging Tools
 
 There is no single vibe debugging tool any more than there is a single vibe coding tool. There are categories, and you pick based on where the bug lives. The products below are examples as of 2026; this space changes quickly.
