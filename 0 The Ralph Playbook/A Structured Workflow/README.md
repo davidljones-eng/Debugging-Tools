@@ -87,7 +87,7 @@ Ask the model to consider a few different plan structures, choose one, and justi
 
 ## Step 4: Build in Vertical Slices
 
-Each phase of the plan delivers one feature end to end, from the database to the interface. The first slice might be authentication: the user model, the server functions, and the login page. Later slices add complexity on top of something that already works.
+Each phase of the implementation plan delivers one feature end to end, from the database to the interface. The first slice might be authentication: the user model, the server functions, and the login page. Later slices add complexity on top of something that already works.
 
 For each feature, the order is:
 
