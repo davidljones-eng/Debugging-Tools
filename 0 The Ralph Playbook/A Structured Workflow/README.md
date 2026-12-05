@@ -18,6 +18,12 @@ When the framework handles server setup, routing, and authentication, the model 
 
 ## Step 2: Teach the AI With Rules
 
+***Write a AGENTS.md (or CLAUDE.md) with strict rules***
+
+Every project gets an instruction file the agent reads at the start of a session. Claude Code reads CLAUDE.md. A lot of other coding agents read AGENTS.md. This is where the rules go that I’m tired of repeating in every chat. A trimmed example of the kind of thing I put in there:
+
+[placeholder]
+
 To arrive at a solid set of rules you need to:
 
 1. Start building something
@@ -26,7 +32,7 @@ To arrive at a solid set of rules you need to:
 
 This is the same practice described in [Rules Files: Teaching AI Your Conventions](<../../03 Rules Files - Teaching AI Your Conventions>).
 
-The key here is to provide structured context for the LLM so that it doesn't have to rely on broader knowledge. What does that mean exactly? It means telling the LLM about the current project and template you'll be building on, what conventions it should use, and how it should deal with common issues.
+I keep the wording strict on purpose. ***When a rule is phrased as a gentle suggestion, the model tends to treat it like one.*** The key here is to provide structured context for the LLM so that it doesn't have to rely on broader knowledge. What does that mean exactly? It means telling the LLM about the current project and template you'll be building on, what conventions it should use, and how it should deal with common issues.
 
 In Cursor, rules live in a `.cursor/rules/` directory, with separate files for general style and for project-specific topics such as conventions, server operations, and authentication. Some rules are reusable thinking strategies, rather than project facts, that you can manually reference in chat windows. For example, I often like telling the LLM to "think about 3 different strategies/approaches, pick the best one, and give your rationale for why you chose it." So I created a rule for it, `7-possible-solutions-thinking.mdc`, and I pass it in whenever I want to use it, saving myself from typing the same thing over and over.
 
@@ -52,7 +58,7 @@ A lot of time this just means asking the LLM something like:
 
 ## Step 3: Define the What and the How
 
-### Get the Requirement Clear in Your Own Head
+***Get the Requirement Clear in Your Own Head***
 
 Before a project starts, I make sure that I understand what I’m building - System Design. Then I have the model produce two documents:
 
