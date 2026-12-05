@@ -44,6 +44,35 @@ Vibe debugging would be a smaller category if AI-generated code did not have a d
 
 These are not edge cases. They are the modal failure profile of vibe-coded apps. Most of our problem pages are dedicated to one of them.
 
+## AI Engineering Beyond Prompt Engineering
+
+For a long time, when an LLM application gave a weak result, the obvious fix was to rewrite the prompt.
+
+For today’s agentic systems, that could not be the right layer to optimize.
+
+Take a production bug that appears only after a configuration change. One AI setup receives the stack trace and a carefully written instruction, then returns a patch. Another can inspect the repository, read project rules, reproduce the failure, edit the code, run tests, observe what broke and try again.
+
+<img width="753" height="103" alt="image" src="https://github.com/user-attachments/assets/a84c8c5c-4e8d-4bc4-8c0d-d3691f4d3dff" />
+
+Once that loop exists, prompt wording becomes one of many parameters. We can also improve:
+- task decomposition
+- retrieval
+- tools
+- examples
+- verification
+- retry policy
+- execution isolation and the
+- evaluator that decides whether the work is actually correct
+
+That is the connection between Stanford’s work on DSPy, MIPRO, STORM and GEPA and Anthropic’s production work around Claude Code and the Model Context Protocol.
+
+They are not the same architecture. The useful pattern is deeper: AI engineering is the move from optimizing one prompt to
+- engineering a system that can act
+- measure what happened and
+- improve the program around the model
+
+
+
 ## The Tools That Help
 
 There is no single vibe debugging tool any more than there is a single vibe coding tool. There are categories, and you pick based on where the bug lives. The products below are examples as of 2026; this space changes quickly.
