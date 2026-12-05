@@ -149,6 +149,42 @@ That changes the engineer's job. Instead of spending the whole iteration budget 
 
 Without a meaningful metric, automatic optimization simply makes the system better at the wrong objective.
 
+### MIPRO Turns Multi-Stage Prompt Tuning Into a Search Problem
+
+The difficulty grows when the LM program has several modules.
+
+Imagine a bug-fix workflow with diagnosis, patch generation and review where the final test suite fails.
+
+*The questions could be:*\
+*Which module caused the failure?*\
+*Which instruction should change?*\
+*Which few-shot example is misleading?*\
+*Would improving diagnosis make patch generation worse?*
+
+That is the credit-assignment problem behind MIPRO.
+
+The [MIPRO paper](https://arxiv.org/abs/2406.11695) does not merely rewrite one prompt. It jointly optimizes free-form instructions and few-shot demonstrations across modules.
+
+The approach combines program- and data-aware instruction proposals, mini-batch evaluation and a surrogate model that helps search promising combinations.
+
+Conceptually:
+
+```text
+Bootstrap useful demonstrations
+          ↓
+Propose task-grounded instructions
+          ↓
+Search instruction + demo combinations
+          ↓
+Evaluate the whole program
+```
+
+The [MIPRO paper](https://arxiv.org/abs/2406.11695) reports that the optimizer outperformed its baselines on five of seven multi-stage programs using Llama-3-8B, with gains reaching 13% on the reported accuracy metric in its strongest case.
+
+That result is narrower than "automatic prompts beat humans." The more important idea is architectural:
+
+**once instructions and demonstrations become parameters of a multi-stage program, improvement becomes a search problem over the system rather than a writing exercise over one string.**
+
 ## Debugging Tools
 
 There is no single vibe debugging tool any more than there is a single vibe coding tool. There are categories, and you pick based on where the bug lives. The products below are examples as of 2026; this space changes quickly.
