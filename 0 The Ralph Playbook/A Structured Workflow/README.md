@@ -201,11 +201,30 @@ For each feature, the order is:
 
 Vertical slices keep problems contained. When something breaks, it broke in the slice just built, and every layer of that slice is small enough to inspect. A [minimal reproduction](<../../1. A Minimal Reproduction or Failing Test>) is far easier to write against one thin feature than against a half-built application.
 
-## Step 5: Close the Loop With Documentation
+## Step 5: Maintain a docs/ Folder
 
 After each significant phase, have the model document what was built. Give it the relevant parts of `main.wasp` and `schema.prisma`, the server operations, the interface components, and the matching sections of the PRD and plan. Ask it to explain the core logic, how data moves from the database through the server to the client, and the key decisions, with references to specific files.
 
-The result goes into a Markdown file under `ai/docs/`. It serves two readers: a person who needs to understand the feature later, and the next AI session, which can load it as [context](<../../02 Context Engineering for Coding Agents>) instead of rediscovering how the feature works.
+Additionally, every new module or feature becomes a phase, and before implementation starts, the agent writes a set of files for that phase:
+
+[placeholder]
+
+The six base files cover the requirement analysis, a PRD for that specific module, the architecture and tech stack we used, user stories if there’s a UI flow, open questions for the client, and the implementation plan.
+
+UI work gets extra files: a design reference with the images, videos, and websites I shared, a design.md for the design system and UI specs, and a file for any design library or UX patterns we’re following.
+
+The open questions file is  favourite. When a requirement is incomplete, the model writes down what it doesn’t know. If I can answer, I answer. If I can’t decide, it goes to the client first, before anything gets built on a guess.
+
+I do this for two reasons. The first is people. A teammate joining halfway through can open docs/phase-3/ and see the original requirements and understand the feature, which aren’t always obvious from what got built.
+
+The second is the agent itself, and this is the one that pays off every day. A fresh session shpuld not need to crawl the whole codebase to rebuild context. It loads the docs folder as [context](<../../02 Context Engineering for Coding Agents>) and knows what we’re working on, instead of rediscovering how the feature works. On a bigger project, that saves a lot of tokens and a lot of wrong assumptions.
+
+## Step 6: While it builds, and after
+
+
+
+## Step 8: Close the Loop With 
+
 
 ## Where Debugging Fits
 
@@ -215,7 +234,7 @@ The article does not include a testing or debugging section, and that is the gap
 
 A full-stack app can come together in hours rather than weeks, but the author notes that a fast build is usually a boring one. The speed comes from structure, not from the model working alone. The developer still has to guide, review, and understand the code.
 
-## The Principle
+## The Guiding Principle
 
 Give the model a strong foundation, written rules, a plan, and one small end-to-end feature at a time. Document each step so the next session starts from what is known rather than from a guess.
 
