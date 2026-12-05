@@ -107,7 +107,47 @@ The model may be too weak. The retrieved context may be wrong. The planner may h
 
 ***Prompt engineering does not disappear. It becomes part of a larger debugging and optimization problem.***
 
-[insert here]
+### DSPy Makes the LM Program Explicit and Measurable
+
+DSPy's original contribution was to stop treating an LM pipeline as a collection of hand-written prompt strings.
+
+The [DSPy paper](https://arxiv.org/abs/2310.03714) describes LM applications as computational graphs built from declarative modules, then introduces a compiler that optimizes those modules against a metric.
+
+***Current DSPy documentation describes the same idea more directly:*** *define structured signatures and modules, provide examples and a scoring function, then compile the program rather than manually tuning every prompt.*
+
+A small DSPy program can be expressed like this:
+
+```python
+import dspy
+
+class Diagnose(dspy.Signature):
+    """Identify the most likely root cause from an issue and repository evidence."""
+    issue: str = dspy.InputField()
+    evidence: str = dspy.InputField()
+    diagnosis: str = dspy.OutputField()
+
+program = dspy.ChainOfThought(Diagnose)
+
+optimizer = dspy.GEPA(
+    metric=score_diagnosis,
+    auto="medium",
+)
+
+optimized = optimizer.compile(
+    program,
+    trainset=historical_incidents,
+)
+```
+
+The important part is not the API syntax.
+
+***We have separated four things that are usually mixed together in a prompt:*** *the task contract, the execution strategy, the examples and the metric.*
+
+That changes the engineer's job. Instead of spending the whole iteration budget asking whether *"be concise"* should become *"reason carefully before answering",* we can ask a more useful question:
+
+> *What behaviour are we trying to improve and how will we measure it?*
+
+Without a meaningful metric, automatic optimization simply makes the system better at the wrong objective.
 
 ## Debugging Tools
 
