@@ -249,7 +249,7 @@ DSPy approaches the problem from the program-optimization side and Claude Code a
 
 Anthropic's current material describes Claude Code as an agentic coding environment that works inside a repository, reads project instructions, edits files, executes commands and tests and iterates from the resulting evidence.
 
-Anthropic's advanced Claude Code patterns explicitly discuss subagents and hooks for multi-step orchestration, plus MCP integrations for internal tools and services.
+Anthropic's [advanced Claude Code patterns](https://claude.com/resources/webinars/claude-code-advanced-patterns) explicitly discuss subagents and hooks for multi-step orchestration, plus MCP integrations for internal tools and services.
 
 The important architecture is not *"chat with a better coder"*.
 
@@ -269,7 +269,7 @@ Repository + Project Rules + Task
 
 That runtime evidence changes what the model can do. A failed test is stronger feedback than *"please reconsider"*. A compiler error is more useful than a model judging its own patch. A diff boundary can be checked deterministically instead of asking another model whether the change looks appropriately scoped.
 
-Anthropic's own internal productivity data is interesting but should not be over-read. In its 2026 analysis, the company reports roughly eight times as many lines of code per engineer per day by Q2 2026 relative to earlier periods, while explicitly warning that lines of code overstates true productivity.
+Anthropic's own internal productivity data is interesting but should not be over-read. In its [2026 analysis](https://www.anthropic.com/institute/recursive-self-improvement), the company reports roughly eight times as many lines of code per engineer per day by Q2 2026 relative to earlier periods, while explicitly warning that lines of code overstates true productivity.
 
 The same period also spans major changes in models and Claude Code, so the number does not prove that orchestration alone caused the gain.
 
@@ -391,7 +391,7 @@ It should be, ***"Which part of the system failed and what evidence would let us
 - *[DSPy: Compiling Declarative Language Model Calls into Self-Improving Pipelines](https://arxiv.org/abs/2310.03714)*
 - *[Optimizing Instructions and Demonstrations for Multi-Stage Language Model Programs](https://arxiv.org/abs/2406.11695)*
 - *[GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning](https://arxiv.org/abs/2507.19457)*
-- *Claude Code Advanced Patterns*
+- *[Claude Code Advanced Patterns](https://claude.com/resources/webinars/claude-code-advanced-patterns)*
 
 ## Debugging Tools
 
