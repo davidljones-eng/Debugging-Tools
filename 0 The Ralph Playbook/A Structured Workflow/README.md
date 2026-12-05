@@ -227,11 +227,11 @@ The six base files cover the requirement analysis, a PRD for that specific modul
 
 UI work gets extra files: a design reference with the images, videos, and websites I shared, a design.md for the design system and UI specs, and a file for any design library or UX patterns we’re following.
 
-The open questions file is  favourite. When a requirement is incomplete, the model writes down what it doesn’t know. If I can answer, I answer. If I can’t decide, it goes to the client first, before anything gets built on a guess.
+The open questions file is my favourite. When a requirement is incomplete, the model writes down what it doesn’t know. If I can answer, I answer. If I can’t decide, it goes to the client first, before anything gets built on a guess.
 
 I do this for two reasons. The first is people. A teammate joining halfway through can open docs/phase-3/ and see the original requirements and understand the feature, which aren’t always obvious from what got built.
 
-The second is the agent itself, and this is the one that pays off every day. A fresh session shpuld not need to crawl the whole codebase to rebuild context. It loads the docs folder as [context](<../../02 Context Engineering for Coding Agents>) and knows what we’re working on, instead of rediscovering how the feature works. On a bigger project, that saves a lot of tokens and a lot of wrong assumptions.
+The second is the agent itself, and this is the one that pays off every day. A fresh session should not need to crawl the whole codebase to rebuild context. It loads the docs folder as [context](<../../02 Context Engineering for Coding Agents>) and knows what we’re working on, instead of rediscovering how the feature works. On a bigger project, that saves a lot of tokens and a lot of wrong assumptions.
 
 ## Step 6: The Debugging Loop
 [Todo]
