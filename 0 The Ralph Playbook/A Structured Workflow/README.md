@@ -219,12 +219,37 @@ I do this for two reasons. The first is people. A teammate joining halfway throu
 
 The second is the agent itself, and this is the one that pays off every day. A fresh session shpuld not need to crawl the whole codebase to rebuild context. It loads the docs folder as [context](<../../02 Context Engineering for Coding Agents>) and knows what we’re working on, instead of rediscovering how the feature works. On a bigger project, that saves a lot of tokens and a lot of wrong assumptions.
 
-## Step 6: While it builds, and after
+## Step 6: The Debugging Loop
+[Todo]
 
+## Step 7: While it builds, and after
 
+***Watch which files it touches, and why***
 
-## Step 8: Close the Loop With 
+During implementation, I keep an eye on which files the agent changed, how many, and the reason for each one.
 
+This is purely for my own understanding. If a feature I expected to touch three files ends up touching eleven, I want to know why before I move on. Usually there’s a good reason, but not always.
+
+## Step 8: Test while the context is still alive
+
+After implementation, the agent writes the test cases first and runs them itself. Then I test the remaining cases I have in my head, manually.
+
+The timing matters. If something breaks, I report it in the same session, while the agent still has the full context of what it just built.
+
+Explaining a bug there takes one message. Explaining it two days later in a fresh session takes a lot more than that.
+
+For UI, I test in the browser, and the agent can too. With the Chrome DevTools MCP, Claude in Chrome, or Playwright, it can open the page, click through the flow, and read the console on its own.
+
+## Step 9: Close the Loop With Deploying it yourself
+
+This is my one hard rule. If it’s possible, I do the live server deployment myself.
+
+AI can help with deploys. It can write the script, and when something fails it can explain the error or review the config. It doesn’t get access to the server, though.
+
+Prompt injection is basically SQL injection again 👇, and an agent holding production credentials is exactly where that stops being a theory. Maybe this rule loosens as the tooling matures. For now, it’s the one I don’t bend.
+
+Prompt Injection Is SQL Injection Again.
+- https://medium.com/@TusharKanjariya/prompt-injection-is-sql-injection-again-56703206a517?sk=829fd4c612b0f40c4e124e0eb84177f2
 
 ## Where Debugging Fits
 
