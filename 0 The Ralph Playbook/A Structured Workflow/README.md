@@ -207,7 +207,21 @@ After each significant phase, have the model document what was built. Give it th
 
 Additionally, every new module or feature becomes a phase, and before implementation starts, the agent writes a set of files for that phase:
 
-[placeholder]
+```text
+docs/
+├── phase-1/
+│   ├── requirement-analysis.md
+│   ├── prd.md
+│   ├── architecture-and-tech-stack.md
+│   ├── user-stories.md
+│   ├── open-questions.md
+│   └── implementation-plan.md
+└── phase-2/            # a UI-heavy module
+    ├── ...the same six files
+    ├── design-reference.md
+    ├── design.md
+    └── ux-patterns.md
+```
 
 The six base files cover the requirement analysis, a PRD for that specific module, the architecture and tech stack we used, user stories if there’s a UI flow, open questions for the client, and the implementation plan.
 
