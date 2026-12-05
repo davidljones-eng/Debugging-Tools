@@ -44,7 +44,7 @@ Vibe debugging would be a smaller category if AI-generated code did not have a d
 
 These are not edge cases. They are the modal failure profile of vibe-coded apps. Most of our problem pages are dedicated to one of them.
 
-## AI Engineering Beyond Prompt Engineering
+## Moving Beyond Prompt Engineering
 
 For a long time, when an LLM application gave a weak result, the obvious fix was to rewrite the prompt.
 
@@ -71,7 +71,7 @@ They are not the same architecture. The useful pattern is deeper: AI engineering
 - measure what happened and
 - improve the program around the model
 
-### The Prompt Is Becoming One Parameter Inside a Larger Program
+### The Prompt Became One Parameter Inside a Larger Program
 
 A one-shot application has a small control surface:
 
