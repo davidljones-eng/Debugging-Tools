@@ -1,10 +1,8 @@
 # A Structured Workflow
 
-Vibe coding works well for a weekend demo. It struggles when the app has authentication, a database, server logic, and a real interface. The model loses track of how the pieces connect, repeats the same mistakes, and builds features that do not fit together.
+Vibe coding works well for a weekend demo. It struggles when the app has authentication, a database, server logic, and a real interface. The model loses track of how the pieces connect, repeats the same mistakes, and builds features that do not fit together. The thing that took me longest to accept is that the agent is rarely the weak link. When the output went wrong, it usually traced back to something I skipped: a fuzzy requirement, a plan I skimmed, a test I meant to run “later”. 
 
-The author, writing for Wasp, spent a few weeks testing techniques while building a full-stack personal finance app with Cursor and Gemini 2.5 Pro. His conclusion is that AI-assisted coding works when the developer provides structure: a solid foundation, written rules, a plan, small end-to-end features, and documentation that feeds back into the next session.
-
-The core idea is simple: build a solid foundation, then add complexity in focused chunks.
+AI-assisted coding works when the developer provides structure: a solid foundation, written rules, a plan, small end-to-end features, and documentation that feeds back into the next session. The core idea is simple: build a solid foundation, then add complexity in focused chunks.
 
 ## Step 1: Lay the Foundation
 
@@ -54,10 +52,15 @@ A lot of time this just means asking the LLM something like:
 
 ## Step 3: Define the What and the How
 
-Before building, have the model produce two documents:
+***Get the requirement clear in your own head***
+Before a project starts, I make sure that I understand what I’m building - System Design. Then I have the model produce two documents:
 
 1. **A product requirements document (PRD).** What the app does, how it should look and behave, and guidelines for implementing it.
 2. **An implementation plan.** A phased, step-by-step guide that builds the PRD using vertical slices.
+
+The PRD can be rough, one file that explains the idea of the product or task. It just has to be clear enough that an agent builds the thing I meant instead of some thing it guessed. If I can’t write that file, I’m not ready to prompt anything yet. 
+
+[placeholder]
 
 Ask the model to consider a few different plan structures, choose one, and justify the choice. Then have it review both documents for redundancy and gaps. The plan is a living document: when a new feature idea comes up, ask the model where it fits in the plan, and update the plan rather than bolting the feature on.
 
