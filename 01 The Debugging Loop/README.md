@@ -243,6 +243,156 @@ We still need an evaluation set, an optimization budget, versioned candidates, h
 
 That distinction separates useful self-improvement from uncontrolled self-modification.
 
+### Claude Code Brings the Feedback Loop Into a Real Engineering Environment
+
+DSPy approaches the problem from the program-optimization side and Claude Code approaches it from the runtime side.
+
+Anthropic's current material describes Claude Code as an agentic coding environment that works inside a repository, reads project instructions, edits files, executes commands and tests and iterates from the resulting evidence.
+
+Anthropic's advanced Claude Code patterns explicitly discuss subagents and hooks for multi-step orchestration, plus MCP integrations for internal tools and services.
+
+The important architecture is not *"chat with a better coder"*.
+
+It is closer to:
+
+```text
+Repository + Project Rules + Task
+             ↓
+           Model
+      ↙      ↓      ↘
+     Read   Edit   Execute
+      ↘      ↓      ↙
+      Tests / Runtime Evidence
+             ↓
+        Next Decision
+```
+
+That runtime evidence changes what the model can do. A failed test is stronger feedback than *"please reconsider"*. A compiler error is more useful than a model judging its own patch. A diff boundary can be checked deterministically instead of asking another model whether the change looks appropriately scoped.
+
+Anthropic's own internal productivity data is interesting but should not be over-read. In its 2026 analysis, the company reports roughly eight times as many lines of code per engineer per day by Q2 2026 relative to earlier periods, while explicitly warning that lines of code overstates true productivity.
+
+The same period also spans major changes in models and Claude Code, so the number does not prove that orchestration alone caused the gain.
+
+> **The useful signal is simpler:** *modern coding systems increasingly convert model output into* **actions, observations and another decision**.
+
+### MCP Connects Capabilities, but It Is Not the Orchestrator
+
+MCP is often grouped with agents, tool use and orchestration as though those terms were interchangeable but they are not.
+
+The [MCP architecture](https://modelcontextprotocol.io/docs/learn/architecture) defines a standard client-server protocol through which AI applications can discover and use tools, resources and prompts.
+
+The MCP host coordinates clients and remains responsible for permissions, context management, security policy and the way the LLM is integrated.
+
+So MCP solves one layer:
+
+```text
+Model                 capability envelope
+Program / graph       task decomposition
+Context / state       what the model can see
+Tools / MCP           what the system can access or do
+Runtime / harness     where actions execute
+Evaluator             what counts as success
+Optimizer             how the program improves
+Observability         why a run succeeded or failed
+```
+
+No single framework owns this whole stack.
+
+That is exactly why the system view matters.
+
+### A Practical Production Pattern: Optimize the Bug-Fix Loop, Not the Prompt
+
+Return to the bug from the opening.
+
+Instead of one instruction saying "find the issue and fix it," we can make the workflow explicit:
+
+```text
+  Issue + Repository
+         ↓
+    Diagnosis
+         ↓
+      Patch
+         ↓
+Tests + Lint + Runtime Checks
+         ↓
+    Diff Review
+         ↓
+  Accept or Revise
+```
+
+Now every stage produces evidence.
+
+The runtime records files read, commands executed, failed patches, test output and the final diff.
+
+***Deterministic checks handle what can be proved mechanically:*** *required tests pass, lint stays clean, forbidden files are untouched, the patch remains inside the allowed scope.*
+
+Model judgment is reserved for genuinely semantic questions, such as whether the diagnosis explains the likely root cause.
+
+Over time, historical cases become an evaluation set. MIPRO can search instructions and demonstrations across diagnosis and repair modules.
+
+GEPA can use failed trajectories and textual evaluator feedback to propose better program text.
+
+But optimization should happen behind a release boundary:
+
+```text
+Production traces
+    ↓
+Curated evaluation set
+    ↓
+Offline optimizer
+    ↓
+Candidate program
+    ↓
+Held-out validation
+    ↓
+Controlled promotion
+```
+
+### What Changes for AI Engineers
+
+The most important shift is not that prompts have become irrelevant.
+
+It is that **we now have more useful places to intervene**.
+
+*When an AI workflow performs badly, the debugging order should not automatically begin with prompt wording. We should ask which layer failed:*
+
+- *Was the base model capable of the task?*
+- *Did the system retrieve the right context?*
+- *Was the task decomposed at the right boundaries?*
+- *Did the tool return trustworthy evidence?*
+- *Was execution isolated and observable?*
+- *Did the evaluator measure the behaviour we actually care about?*
+- *Is the optimizer improving held-out quality or merely fitting the development set?*
+
+This system view also exposes the trade-offs that hype usually hides.
+
+A weak model does not become a frontier model because we wrapped it in a graph, A poor metric can optimize the wrong behaviour, more tools create more failure paths and a larger security boundary, Optimization consumes model calls and evaluation budget, and a self-modifying loop without versioning and held-out validation can make a system less reliable while appearing more autonomous.
+
+So, the right conclusion is not:
+
+> *The model no longer matters.*
+
+It is:
+
+> ***Model quality sets the capability envelope. System design determines how much of that capability we can convert into reliable work.***
+
+That is the deeper connection between Stanford's DSPy research and Anthropic's Claude Code ecosystem.
+
+*DSPy makes the LM program explicit, MIPRO makes multi-stage instructions and demonstrations searchable, STORM shows why workflow shape matters, GEPA learns from richer execution evidence, Claude Code places the model inside an executable engineering harness and MCP standardizes one of the boundaries to external capabilities.*
+
+Different projects, different layers, one useful engineering direction.
+
+When the next AI system fails, the first question should no longer be only, *"What prompt should we try next?"*
+
+It should be, ***"Which part of the system failed and what evidence would let us improve it?"***
+
+### References
+
+- *[DSPy: Compiling Declarative Language Model Calls into Self-Improving Pipelines](https://arxiv.org/abs/2310.03714)*
+- *[Optimizing Instructions and Demonstrations for Multi-Stage Language Model Programs](https://arxiv.org/abs/2406.11695)*
+- *[GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning](https://arxiv.org/abs/2507.19457)*
+- *Claude Code Advanced Patterns*
+
 ## Debugging Tools
 
 There is no single vibe debugging tool any more than there is a single vibe coding tool. There are categories, and you pick based on where the bug lives. The products below are examples as of 2026; this space changes quickly.
