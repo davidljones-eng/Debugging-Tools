@@ -75,7 +75,8 @@ The prompt is becoming one parameter inside a larger program
 A one-shot application has a small control surface:
 
 Task → Prompt → Model → Result
-That is perfectly reasonable for bounded work. It becomes fragile when the task needs multiple stages, external information, real actions, verification, or recovery after a bad intermediate decision.
+
+This is perfectly reasonable for bounded work. It becomes fragile when the task needs multiple stages, external information, real actions, verification, or recovery after a bad intermediate decision.
 
 A production-shaped AI system looks more like this:
 
@@ -94,6 +95,7 @@ Evaluator
 Retry, Repair, or Optimize
   ↓
 Result
+
 Now a bad result can have several causes.
 
 The model may be too weak. The retrieved context may be wrong. The planner may have decomposed the task badly. A tool may have returned stale data. The verifier may have accepted an invalid result, Or the instructions may genuinely need improvement.
