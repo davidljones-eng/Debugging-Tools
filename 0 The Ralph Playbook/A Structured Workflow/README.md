@@ -52,7 +52,8 @@ A lot of time this just means asking the LLM something like:
 
 ## Step 3: Define the What and the How
 
-***Get the requirement clear in your own head***
+### Get the Requirement Clear in Your Own Head
+
 Before a project starts, I make sure that I understand what I’m building - System Design. Then I have the model produce two documents:
 
 1. **A product requirements document (PRD).** What the app does, how it should look and behave, and guidelines for implementing it.
@@ -60,7 +61,27 @@ Before a project starts, I make sure that I understand what I’m building - Sys
 
 The PRD can be rough, one file that explains the idea of the product or task. It just has to be clear enough that an agent builds the thing I meant instead of some thing it guessed. If I can’t write that file, I’m not ready to prompt anything yet. 
 
-[placeholder]
+```markdown
+# PRD: Invoice Export (rough)
+
+## Problem
+What is broken or missing today?
+
+## Users
+Who uses this, and how often?
+
+## Must have
+- ...
+
+## Out of scope
+- ...
+
+## Constraints
+Performance, browser support, backwards compatibility, budget
+
+## Open questions
+Things I can't decide yet
+```
 
 Ask the model to consider a few different plan structures, choose one, and justify the choice. Then have it review both documents for redundancy and gaps. The plan is a living document: when a new feature idea comes up, ask the model where it fits in the plan, and update the plan rather than bolting the feature on.
 
