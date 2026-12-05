@@ -388,12 +388,13 @@ It should be, ***"Which part of the system failed and what evidence would let us
 
 ### References
 
+- Stanford’s DSPy to Anthropic’s Claude Code: AI Engineering Beyond Prompt Engineering [TODO: attach link - https://medium.com/@pankaj_pandey/from-stanfords-dspy-to-anthropic-s-claude-code-ai-engineering-beyond-prompt-engineering-9756e9e51a7d?sk=fa9145883fb2a5c0ae99a66fbacfd615]
 - *[DSPy: Compiling Declarative Language Model Calls into Self-Improving Pipelines](https://arxiv.org/abs/2310.03714)*
 - *[Optimizing Instructions and Demonstrations for Multi-Stage Language Model Programs](https://arxiv.org/abs/2406.11695)*
 - *[GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning](https://arxiv.org/abs/2507.19457)*
 - *[Claude Code Advanced Patterns](https://claude.com/resources/webinars/claude-code-advanced-patterns)*
 
-## Debugging Tools
+## More Debugging Tools
 
 There is no single vibe debugging tool any more than there is a single vibe coding tool. There are categories, and you pick based on where the bug lives. The products below are examples as of 2026; this space changes quickly.
 
