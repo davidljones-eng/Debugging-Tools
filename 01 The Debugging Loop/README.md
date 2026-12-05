@@ -71,9 +71,36 @@ They are not the same architecture. The useful pattern is deeper: AI engineering
 - measure what happened and
 - improve the program around the model
 
+The prompt is becoming one parameter inside a larger program
+A one-shot application has a small control surface:
 
+Task → Prompt → Model → Result
+That is perfectly reasonable for bounded work. It becomes fragile when the task needs multiple stages, external information, real actions, verification, or recovery after a bad intermediate decision.
 
-## The Tools That Help
+A production-shaped AI system looks more like this:
+
+ Task
+  ↓
+Program / Planner
+  ↓
+Context + Retrieval
+  ↓
+Tools + Environment
+  ↓
+Execution Trace
+  ↓
+Evaluator
+  ↓
+Retry, Repair, or Optimize
+  ↓
+Result
+Now a bad result can have several causes.
+
+The model may be too weak. The retrieved context may be wrong. The planner may have decomposed the task badly. A tool may have returned stale data. The verifier may have accepted an invalid result, Or the instructions may genuinely need improvement.
+
+***Prompt engineering does not disappear. It becomes part of a larger debugging and optimization problem.***
+
+## Debugging Tools
 
 There is no single vibe debugging tool any more than there is a single vibe coding tool. There are categories, and you pick based on where the bug lives. The products below are examples as of 2026; this space changes quickly.
 
