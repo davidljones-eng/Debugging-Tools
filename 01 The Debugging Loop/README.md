@@ -107,6 +107,8 @@ The model may be too weak. The retrieved context may be wrong. The planner may h
 
 ***Prompt engineering does not disappear. It becomes part of a larger debugging and optimization problem.***
 
+[insert here]
+
 ## Debugging Tools
 
 There is no single vibe debugging tool any more than there is a single vibe coding tool. There are categories, and you pick based on where the bug lives. The products below are examples as of 2026; this space changes quickly.
@@ -142,7 +144,7 @@ The honest version. AI-driven debugging is fast on a narrow class of problems an
 
 **Anything that crosses repos or teams.** Context is the binding constraint. If the bug spans three services owned by three teams, you need humans.
 
-For those classes, the right answer is either a senior engineer who already knows the system, or a specialized agency. Our agency directory exists for this reason.
+For those classes, the right answer is either a senior engineer who already knows the system, or a specialized agency.
 
 ## How to Get Started
 
