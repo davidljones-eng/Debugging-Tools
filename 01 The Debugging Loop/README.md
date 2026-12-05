@@ -44,7 +44,7 @@ Vibe debugging would be a smaller category if AI-generated code did not have a d
 
 These are not edge cases. They are the modal failure profile of vibe-coded apps. Most of our problem pages are dedicated to one of them.
 
-## Moving Beyond Prompt Engineering
+## Beyond Prompt Engineering
 
 For a long time, when an LLM application gave a weak result, the obvious fix was to rewrite the prompt.
 
