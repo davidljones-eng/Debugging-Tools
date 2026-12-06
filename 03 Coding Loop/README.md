@@ -258,6 +258,6 @@ Automate the typing. Automate the searching. Automate the boilerplate, explorati
 
 Just be more deliberate about automating the moments where you learn how the system actually works.
 
-The goal is not to prove you can still work without AI. It is to make sure the judgment you bring to AI keeps getting better.
+***The goal is not to prove you can still work without AI. It is to make sure the judgment you bring to AI keeps getting better.***
 
 [← Previous: Reverse Engineer a Feature](<../02 Reverse Engineer a Feature>) · [Contents](../README.md#contents) · [Next: The Debugging Loop →](<../04 Debugging Loop>)
