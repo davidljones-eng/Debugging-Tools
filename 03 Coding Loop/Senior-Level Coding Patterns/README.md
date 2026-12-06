@@ -114,4 +114,37 @@ That does not mean every external call requires layers of ceremony. ***It means 
 
 Once money moves, a message leaves the process, or another system accepts a request, failure is no longer purely local. The code becomes easier to reason about when those transitions remain visible.
 
+## 4. Duplication Is Sometimes Left Alone
+
+Repeated code naturally attracts refactoring.
+
+Two blocks look similar, so combining them seems cleaner.
+
+Sometimes that is exactly the right choice. In other cases, duplication contains useful information: the system does not yet know whether two concepts truly belong together.
+
+Imagine trial cancellation and paid-subscription cancellation.
+
+At first, both might perform almost identical steps. A shared abstraction therefore looks obvious.
+
+Then paid subscriptions acquire refund rules. Trials receive retention behavior. One cancellation preserves access until the end of a billing period while another terminates access immediately. Regulatory behavior may eventually apply to only one of them.
+
+The once-simple abstraction begins collecting options:
+
+```ts
+cancelSubscription({
+  refund: true,
+  retainAccess: false,
+  immediate: false,
+  ...
+});
+```
+
+At that point, the abstraction is no longer expressing one concept. It is coordinating several concepts that happened to share syntax earlier in their lifecycle.
+
+This is why similarity should be treated as evidence worth investigating rather than automatic proof of a shared abstraction.
+
+Sometimes allowing duplication temporarily preserves independence until repeated changes reveal a stable common boundary.
+
+When that boundary becomes clear, abstraction becomes easier to justify. Until then, a little duplication may be cheaper than coupling concepts whose futures are still uncertain.
+
 [← Back: The Coding Loop](<../>)
