@@ -246,15 +246,13 @@ This is purely for my own understanding. If a feature I expected to touch three 
 
 ## Step 8: Test while the context is still alive
 
-After implementation, the agent writes the test cases first and runs them itself. Then I test the remaining cases I have in my head, manually.
+After implementation, the agent writes the test cases first and runs them itself. Then I test the remaining cases I have in my head, manually. The timing matters. If something breaks, I report it in the same session, while the agent still has the full context of what it just built. Explaining a bug there takes one message. Explaining it two days later in a fresh session takes a lot more than that.
 
-The timing matters. If something breaks, I report it in the same session, while the agent still has the full context of what it just built.
-
-Explaining a bug there takes one message. Explaining it two days later in a fresh session takes a lot more than that.
+Each vertical slice is a natural point to add a failing test before the feature is built and to confirm it passes after. When a slice breaks, [the debugging loop](<../../01 The Debugging Loop>) applies: frame the symptom, give the model the evidence, and ask for an explanation before a fix. When a recurring mistake shows up, it becomes a new rule.
 
 For UI, I test in the browser, and the agent can too. With the Chrome DevTools MCP, Claude in Chrome, or Playwright, it can open the page, click through the flow, and read the console on its own.
 
-## Step 9: Close the Loop With Deploying it yourself
+## Step 9: Close the Loop by Deploying it yourself
 
 This is my one hard rule. If it’s possible, I do the live server deployment myself.
 
@@ -267,7 +265,23 @@ Prompt Injection Is SQL Injection Again.
 
 ## Where Debugging Fits
 
-The article does not include a testing or debugging section, and that is the gap I would fill first. Each vertical slice is a natural point to add a failing test before the feature is built and to confirm it passes after. When a slice breaks, [the debugging loop](<../../01 The Debugging Loop>) applies: frame the symptom, give the model the evidence, and ask for an explanation before a fix. When a recurring mistake shows up, it becomes a new rule.
+A senior engineer gives an AI coding agent a production bug. The agent reads the repository, finds the relevant service, traces the query, proposes a fix, adds a regression test, runs the suite, and explains what changed.
+
+The patch works.
+
+A few days later, the same thing happens with another problem. Then again the following week. The engineer is clearly getting more done. Bugs disappear sooner, unfamiliar codebases take less time to navigate, and tedious implementation work no longer consumes half the day.
+
+There is nothing obviously wrong with this.
+
+The interesting part begins much later, when the engineer notices how little time they now spend forming hypotheses before seeing an answer. They trace fewer execution paths manually. They encounter fewer wrong turns. They spend less time discovering that their first explanation of a system was incomplete.
+
+Those activities were inefficient in one sense, but they were also part of how engineering judgment stayed calibrated.
+
+That is the real tension for experienced developers using increasingly capable AI.
+
+The risk is not that AI suddenly makes senior engineers incompetent. It is that a tool designed to remove unnecessary work can also remove some of the repetitions through which system intuition, debugging instincts, and architectural judgment were continually exercised.
+
+And those abilities, not typing speed, were the edge in the first place.
 
 ## Believe the Hype, but Not All of It
 
