@@ -33,7 +33,7 @@ What does that state mean?
 - Can something be cancelled and refunded simultaneously? 
 - Does cancellation describe the current state of the order or merely an event that happened earlier?
 
-You can solve these problems with validation, but validation means the application can first construct a meaningless state and must then remember to reject it.
+You can solve these problems with ***validation***, but validation means the application can first construct a meaningless state and must then remember to reject it.
 
 A stronger model may represent the actual lifecycle:
 
@@ -47,13 +47,11 @@ type OrderStatus =
 
 Even this may not be sufficient in a complicated domain. If transitions carry business rules, explicit operations such as `refundPaidOrder()` or `cancelPendingOrder()` may express the system more accurately than arbitrary assignment to a status field.
 
-The important principle is not “use enums instead of booleans.”
+The important principle is not “use enums instead of booleans.” ***It is to move important invariants closer to the structure of the software.***
 
-It is to move important invariants closer to the structure of the software.
+***Validation*** catches bad states after code attempts to create them. ***Better modeling*** reduces how easily those states can exist at all.
 
-Validation catches bad states after code attempts to create them. Better modeling reduces how easily those states can exist at all.
-
-Sometimes the protection belongs in a type system. Sometimes it belongs in database constraints, domain functions, constructors, transition APIs, or exhaustive handling. The implementation varies, but the underlying goal stays the same: do not depend entirely on every future caller remembering every business rule.
+Sometimes the protection belongs in a type system. Sometimes it belongs in database constraints, domain functions, constructors, transition APIs, or exhaustive handling. The implementation varies, but the underlying goal stays the same: **do not depend entirely on every future caller remembering every business rule.**
 
 ## 2. Ownership Is Narrower Than Accessibility
 
