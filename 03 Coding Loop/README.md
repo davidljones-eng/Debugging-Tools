@@ -2,6 +2,8 @@
 
 ***The best engineers are not avoiding AI. They are learning which work to automate without outsourcing the judgment that made them senior.***
 
+Are we becoming better engineers, or simply becoming better at asking AI to do engineering for us?
+
 ## 1. Form an Opinion Before Asking AI for One
 
 Suppose a production endpoint becomes slow.
