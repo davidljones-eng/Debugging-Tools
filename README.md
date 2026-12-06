@@ -14,7 +14,7 @@ No single tool explains the complete system. The value comes from knowing which 
 
 ## Contents
 
-### The Ten Tools
+### Ten Tools
 
 1. [A Minimal Reproduction or Failing Test](<1. A Minimal Reproduction or Failing Test>)
 2. [An Interactive Debugger](<2. An Interactive Debugger>)
@@ -27,7 +27,7 @@ No single tool explains the complete system. The value comes from knowing which 
 9. [CPU Profilers and Flame Graphs](<9. CPU Profilers and Flame Graphs>)
 10. [Memory and Heap Analysis](<10. Memory and Heap Analysis>)
 
-### Workflows
+### Six Workflows
 
 Six workflows that put the tools to work on a particular kind of problem:
 
