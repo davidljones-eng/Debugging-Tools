@@ -97,4 +97,28 @@ The three lines look structurally similar.
 
 Their failure semantics may be completely different.
 
+The first operation might participate in a local database transaction. The second crosses the network to a payment provider that cannot be rolled back with your database. The third may publish a message that another system can consume immediately.
+
+If every step succeeds, the sequence looks simple.
+
+Its real architecture appears when one step fails halfway through.
+
+Suppose the database update succeeds and the charge succeeds, but event publication fails. Can the operation safely be retried? Could retrying charge the customer twice? Which system now contains the authoritative record of what happened?
+
+This is why seemingly innocent helpers can become dangerous when they conceal important effects:
+
+```ts
+await completeOrder(order);
+```
+
+If that function secretly updates the database, charges a customer, emits an event, and sends an email, the caller loses visibility into which actions are atomic, reversible, repeatable, or externally observable.
+
+Strong production code often makes consequential side effects visible through structure.
+
+That does not mean every external call requires layers of ceremony. It means that when an operation changes recovery semantics, the code should make that boundary difficult to overlook.
+
+Once money moves, a message leaves the process, or another system accepts a request, failure is no longer purely local.
+
+The code becomes easier to reason about when those transitions remain visible.
+
 [← Back: The Coding Loop](<../>)
