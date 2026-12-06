@@ -208,4 +208,56 @@ Those instincts do not require manually performing every task forever. They requ
 
 METR’s work on developer productivity is a useful reminder of how quickly this space is changing. Its early-2025 experiment found experienced open-source developers slower with the AI tools tested at the time. Its 2026 follow-up suggested newer systems were probably providing more benefit, while also explaining why selection effects made the magnitude difficult to estimate cleanly.
 
+The tools will continue improving.
+
+That makes calibration more important, not less, because eventually the machine may be correct often enough that skepticism itself gets less exercise.
+
+## A Workflow That Keeps the Engineer in the Loop
+
+There does not need to be a complicated ritual around all of this.
+
+For important work, the process can be fairly simple.
+
+Start by framing the problem clearly enough that you know what success means. Form a prediction when the task contains something worth learning. Then let AI do as much expensive exploration or implementation as it can usefully handle.
+
+Once you have an answer, challenge it. Ask what would make it wrong. Compare it with runtime evidence, documentation, tests, traces, or source code. If the issue involves a mechanism you expect to encounter again, make sure you can explain that mechanism without simply repeating the model’s explanation.
+
+Finally, ask the question that matters most for senior work:
+
+If this breaks in production, do I understand the decision well enough to own what happens next?
+
+That is a much better standard than insisting a human personally produce every line.
+
+## The Point Is Not to Preserve Difficulty
+
+There is an obvious objection to all of this.
+
+If AI can solve a task correctly in thirty seconds, deliberately spending twenty minutes on it may simply be wasteful.
+
+That is true.
+
+Boilerplate does not become educational because you type it yourself. Looking up syntax repeatedly does not necessarily build judgment. Many old sources of friction were just friction.
+
+The useful distinction is between work that consumes expertise and work that creates or calibrates expertise.
+
+The first category should be automated aggressively.
+
+The second deserves more thought before it disappears completely.
+
+## The Point Is Not to Stay Better Than AI
+
+Senior engineers do not need to prove they can work without assistance. They do not need to memorize everything an AI system can retrieve, and they do not need to preserve tedious workflows simply because those workflows existed during their own careers.
+
+Their value comes from something broader: recognizing questionable assumptions, seeing consequences that are not yet visible in the code, investigating failures, weighing tradeoffs, and remaining accountable for what a system does after it reaches production.
+
+AI can make all of that more effective.
+
+But only if the engineer stays mentally present where judgment is being formed.
+
+Automate the typing. Automate the searching. Automate the boilerplate, exploration, and repetitive implementation wherever it helps.
+
+Just be more deliberate about automating the moments where you learn how the system actually works.
+
+The goal is not to prove you can still work without AI. It is to make sure the judgment you bring to AI keeps getting better.
+
 [← Previous: Reverse Engineer a Feature](<../02 Reverse Engineer a Feature>) · [Contents](../README.md#contents) · [Next: The Debugging Loop →](<../04 Debugging Loop>)
