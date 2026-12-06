@@ -233,8 +233,32 @@ I do this for two reasons. The first is people. A teammate joining halfway throu
 
 The second is the agent itself, and this is the one that pays off every day. A fresh session should not need to crawl the whole codebase to rebuild context. It loads the docs folder as [context](<../../02 Context Engineering for Coding Agents>) and knows what we’re working on, instead of rediscovering how the feature works. On a bigger project, that saves a lot of tokens and a lot of wrong assumptions.
 
-## Step 6: The Debugging Loop
-[Todo]
+## Step 6: The Coding Loop
+
+A senior engineer gives an AI coding agent a production bug. The agent reads the repository, finds the relevant service, traces the query, proposes a fix, adds a regression test, runs the suite, and explains what changed.
+
+The patch works.
+
+A few days later, the same thing happens with another problem. Then again the following week. The engineer is clearly getting more done. Bugs disappear sooner, unfamiliar codebases take less time to navigate, and tedious implementation work no longer consumes half the day.
+
+There is nothing obviously wrong with this.
+
+The interesting part begins much later, when the engineer notices how little time they now spend forming hypotheses before seeing an answer. They trace fewer execution paths manually. They encounter fewer wrong turns. They spend less time discovering that their first explanation of a system was incomplete.
+
+Those activities were inefficient in one sense, but they were also part of how engineering judgment stayed calibrated.
+
+That is the real tension for experienced developers using increasingly capable AI.
+
+The risk is not that AI suddenly makes senior engineers incompetent. It is that a tool designed to remove unnecessary work can also remove some of the repetitions through which system intuition, debugging instincts, and architectural judgment were continually exercised.
+
+And those abilities, not typing speed, were the edge in the first place.
+
+The Workflow matters
+For an experienced engineer, the valuable abilities are not syntax recall or manual speed. They are things like causal reasoning, system intuition, tradeoff recognition, architecture judgment, debugging instincts, and knowing when a perfectly reasonable-looking solution deserves skepticism.
+
+The question, then, is not whether AI belongs in senior engineering.
+
+It is which parts of the thinking process should become cheaper, and which parts still need active participation.
 
 ## Step 7: While it builds, and after
 
@@ -262,36 +286,6 @@ Prompt injection is basically SQL injection again 👇, and an agent holding pro
 
 Prompt Injection Is SQL Injection Again.
 - https://medium.com/@TusharKanjariya/prompt-injection-is-sql-injection-again-56703206a517?sk=829fd4c612b0f40c4e124e0eb84177f2
-
-## Where Debugging Fits
-
-A senior engineer gives an AI coding agent a production bug. The agent reads the repository, finds the relevant service, traces the query, proposes a fix, adds a regression test, runs the suite, and explains what changed.
-
-The patch works.
-
-A few days later, the same thing happens with another problem. Then again the following week. The engineer is clearly getting more done. Bugs disappear sooner, unfamiliar codebases take less time to navigate, and tedious implementation work no longer consumes half the day.
-
-There is nothing obviously wrong with this.
-
-The interesting part begins much later, when the engineer notices how little time they now spend forming hypotheses before seeing an answer. They trace fewer execution paths manually. They encounter fewer wrong turns. They spend less time discovering that their first explanation of a system was incomplete.
-
-Those activities were inefficient in one sense, but they were also part of how engineering judgment stayed calibrated.
-
-That is the real tension for experienced developers using increasingly capable AI.
-
-The risk is not that AI suddenly makes senior engineers incompetent. It is that a tool designed to remove unnecessary work can also remove some of the repetitions through which system intuition, debugging instincts, and architectural judgment were continually exercised.
-
-And those abilities, not typing speed, were the edge in the first place.
-
-### The Workflow matters
-
-For an experienced engineer, the valuable abilities are not syntax recall or manual speed. They are things like causal reasoning, system intuition, tradeoff recognition, architecture judgment, debugging instincts, and knowing when a perfectly reasonable-looking solution deserves skepticism.
-
-The question, then, is not whether AI belongs in senior engineering.
-
-It is which parts of the thinking process should become cheaper, and which parts still need active participation.
-
-
 
 ## Believe the Hype, but Not All of It
 
