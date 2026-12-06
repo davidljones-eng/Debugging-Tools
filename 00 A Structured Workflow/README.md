@@ -54,7 +54,7 @@ To arrive at a solid set of rules you need to:
 2. Each time the model misses the same expectation more than once, write a rule for it
 3. Constantly ask the LLM to help you improve your workflow
 
-This is the same practice described in [Rules Files: Teaching AI Your Conventions](<../../03 Rules Files - Teaching AI Your Conventions>).
+This is the same practice described in [Rules Files: Teaching AI Your Conventions](<../05 Rules Files - Teaching AI Your Conventions>).
 
 I keep the wording strict on purpose. ***When a rule is phrased as a gentle suggestion, the model tends to treat it like one.*** The key here is to provide structured context for the LLM so that it doesn't have to rely on broader knowledge. What does that mean exactly? It means telling the LLM about the current project and template you'll be building on, what conventions it should use, and how it should deal with common issues.
 
@@ -199,7 +199,7 @@ For each feature, the order is:
 5. Build the interface in `src/features` or `src/components`.
 6. Connect the interface to the server with the framework's hooks.
 
-Vertical slices keep problems contained. When something breaks, it broke in the slice just built, and every layer of that slice is small enough to inspect. A [minimal reproduction](<../../1. A Minimal Reproduction or Failing Test>) is far easier to write against one thin feature than against a half-built application.
+Vertical slices keep problems contained. When something breaks, it broke in the slice just built, and every layer of that slice is small enough to inspect. A [minimal reproduction](<../1. A Minimal Reproduction or Failing Test>) is far easier to write against one thin feature than against a half-built application.
 
 ## Step 5: Maintain a docs/ Folder
 
@@ -231,7 +231,7 @@ The open questions file is my favourite. When a requirement is incomplete, the m
 
 I do this for two reasons. The first is people. A teammate joining halfway through can open docs/phase-3/ and see the original requirements and understand the feature, which aren’t always obvious from what got built.
 
-The second is the agent itself, and this is the one that pays off every day. A fresh session should not need to crawl the whole codebase to rebuild context. It loads the docs folder as [context](<../../02 Context Engineering for Coding Agents>) and knows what we’re working on, instead of rediscovering how the feature works. On a bigger project, that saves a lot of tokens and a lot of wrong assumptions.
+The second is the agent itself, and this is the one that pays off every day. A fresh session should not need to crawl the whole codebase to rebuild context. It loads the docs folder as [context](<../06 Context Engineering for Coding Agents>) and knows what we’re working on, instead of rediscovering how the feature works. On a bigger project, that saves a lot of tokens and a lot of wrong assumptions.
 
 ## Step 6: The Coding Loop
 
@@ -275,7 +275,7 @@ This is purely for my own understanding. If a feature I expected to touch three 
 
 After implementation, the agent writes the test cases first and runs them itself. Then I test the remaining cases I have in my head, manually. The timing matters. If something breaks, I report it in the same session, while the agent still has the full context of what it just built. Explaining a bug there takes one message. Explaining it two days later in a fresh session takes a lot more than that.
 
-Each vertical slice is a natural point to add a failing test before the feature is built and to confirm it passes after. When a slice breaks, [the debugging loop](<../../01 The Debugging Loop>) applies: frame the symptom, give the model the evidence, and ask for an explanation before a fix. When a recurring mistake shows up, it becomes a new rule.
+Each vertical slice is a natural point to add a failing test before the feature is built and to confirm it passes after. When a slice breaks, [the debugging loop](<../04 The Debugging Loop>) applies: frame the symptom, give the model the evidence, and ask for an explanation before a fix. When a recurring mistake shows up, it becomes a new rule.
 
 For UI, I test in the browser, and the agent can too. With the Chrome DevTools MCP, Claude in Chrome, or Playwright, it can open the page, click through the flow, and read the console on its own.
 
@@ -302,4 +302,4 @@ https://dev.to/wasp/a-structured-workflow-for-vibe-coding-full-stack-apps-352l
 
 ---
 
-[↑ Up: The Ralph Playbook](<../../0 The Ralph Playbook>) · [Contents](../../README.md#contents)
+[← Previous: Memory and Heap Analysis](<../10. Memory and Heap Analysis>) · [Contents](../README.md#contents) · [Next: The Ralph Playbook →](<../01 The Ralph Playbook>)

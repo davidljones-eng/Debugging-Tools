@@ -27,7 +27,7 @@ The playbook separates the work into phases:
 ## The Files
 
 - **`PROMPT_plan.md` and `PROMPT_build.md`.** The instructions for each mode. Switching modes means switching the prompt file the loop reads.
-- **`AGENTS.md`.** A short operational guide: how to build, run, and test the project. It holds the commands that reject bad work. This is the same idea as a [rules file](<../03 Rules Files - Teaching AI Your Conventions>), kept deliberately small.
+- **`AGENTS.md`.** A short operational guide: how to build, run, and test the project. It holds the commands that reject bad work. This is the same idea as a [rules file](<../05 Rules Files - Teaching AI Your Conventions>), kept deliberately small.
 - **`IMPLEMENTATION_PLAN.md`.** The prioritized task list Ralph writes and updates. It is disposable.
 - **`specs/`.** One requirements document per topic. This is the source of truth for what to build.
 
@@ -39,7 +39,7 @@ This is where the rest of this repository comes in. A [failing test](<../1. A Mi
 
 ## Keep Each Iteration's Context Small
 
-One task per iteration keeps every session focused. The specs, the plan, and `AGENTS.md` are loaded every time, so they compete with the code for space in the [context window](<../02 Context Engineering for Coding Agents>). Large reads and searches go to subagents so the main context stays clear, but validation runs in a single subagent so that the test results are not scattered across many contexts.
+One task per iteration keeps every session focused. The specs, the plan, and `AGENTS.md` are loaded every time, so they compete with the code for space in the [context window](<../06 Context Engineering for Coding Agents>). Large reads and searches go to subagents so the main context stays clear, but validation runs in a single subagent so that the test results are not scattered across many contexts.
 
 ## When Ralph Goes Wrong
 
@@ -59,9 +59,9 @@ Building mode runs the agent without permission prompts. That means the sandbox 
 
 ## Where It Fits
 
-Ralph works best for greenfield projects with clear specs and strong automated checks. Huntley expects it to get a project about ninety percent of the way, and he would not point it at an existing codebase. For a brownfield project, [Reverse Engineer a Feature](<../00 Reverse Engineer a Feature>) is a better starting point: turn the existing behavior into specs before any loop builds on them.
+Ralph works best for greenfield projects with clear specs and strong automated checks. Huntley expects it to get a project about ninety percent of the way, and he would not point it at an existing codebase. For a brownfield project, [Reverse Engineer a Feature](<../02 Reverse Engineer a Feature>) is a better starting point: turn the existing behavior into specs before any loop builds on them.
 
-[A Structured Workflow](<A Structured Workflow>) covers the same ground with a person in the loop: a solid foundation, written rules, a requirements document and plan, and one vertical slice at a time.
+[A Structured Workflow](<../00 A Structured Workflow>) covers the same ground with a person in the loop: a solid foundation, written rules, a requirements document and plan, and one vertical slice at a time.
 
 ## The Principle
 
@@ -73,4 +73,4 @@ https://ghuntley.com/ralph/
 
 ---
 
-[← Previous: Memory and Heap Analysis](<../10. Memory and Heap Analysis>) · [Contents](../README.md#contents) · [Next: Reverse Engineer a Feature →](<../00 Reverse Engineer a Feature>)
+[← Previous: A Structured Workflow](<../00 A Structured Workflow>) · [Contents](../README.md#contents) · [Next: Reverse Engineer a Feature →](<../02 Reverse Engineer a Feature>)

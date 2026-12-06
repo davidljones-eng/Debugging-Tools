@@ -29,14 +29,14 @@ No single tool explains the complete system. The value comes from knowing which 
 
 ### Workflows
 
-Five workflows that put the tools to work on a particular kind of problem:
+Six workflows that put the tools to work on a particular kind of problem:
 
-- [The Ralph Playbook](<0 The Ralph Playbook>): running a coding agent in a loop, one task per fresh context, with tests and checks to reject bad work.
-  - [A Structured Workflow](<0 The Ralph Playbook/A Structured Workflow>): building a full-stack app with AI through a foundation, rules, a plan, vertical slices, and documentation.
-- [Reverse Engineer a Feature](<00 Reverse Engineer a Feature>): taking one undocumented behavior from observation to a tested, independent implementation.
-- [The Vibe Debugging Loop](<01 The Debugging Loop>): debugging AI-generated code with an AI assistant without getting stuck in a loop of failed fixes.
-- [Context Engineering for Coding Agents](<02 Context Engineering for Coding Agents>): deciding what a coding agent sees, so its fixes rest on evidence instead of guesses.
-- [Rules Files: Teaching AI Your Conventions](<03 Rules Files - Teaching AI Your Conventions>): writing project conventions down once, so a coding agent stops repeating mistakes the team already corrected.
+- [A Structured Workflow](<00 A Structured Workflow>): building a full-stack app with AI through a foundation, rules, a plan, vertical slices, and documentation.
+- [The Ralph Playbook](<01 The Ralph Playbook>): running a coding agent in a loop, one task per fresh context, with tests and checks to reject bad work.
+- [Reverse Engineer a Feature](<02 Reverse Engineer a Feature>): taking one undocumented behavior from observation to a tested, independent implementation.
+- [The Debugging Loop](<04 The Debugging Loop>): debugging AI-generated code with an AI assistant without getting stuck in a loop of failed fixes.
+- [Rules Files: Teaching AI Your Conventions](<05 Rules Files - Teaching AI Your Conventions>): writing project conventions down once, so a coding agent stops repeating mistakes the team already corrected.
+- [Context Engineering for Coding Agents](<06 Context Engineering for Coding Agents>): deciding what a coding agent sees, so its fixes rest on evidence instead of guesses.
 
 ## Which Tool Answers Which Question
 
@@ -54,12 +54,12 @@ Start from the symptom in front of you, then reach for the tool that produces th
 | A request is slow, and it crosses several services | Where did the time go between services? | [8. Tracing](<8. Distributed Tracing>) |
 | CPU is high or the process stops responding | Which functions actually consume execution time? | [9. CPU profiler](<9. CPU Profilers and Flame Graphs>) |
 | Memory grows until the process restarts | Which objects stay alive, and what is holding them? | [10. Heap analysis](<10. Memory and Heap Analysis>) |
-| An autonomous agent loop keeps committing broken or duplicate work | What checks reject bad work, and are the specs and plan clear enough to follow? | [The Ralph Playbook](<0 The Ralph Playbook>) |
-| Nobody knows how a feature works, and there is no documentation | What does it do, provably, and how can it be rebuilt independently? | [Reverse Engineer a Feature](<00 Reverse Engineer a Feature>) |
-| An AI-generated fix keeps failing | Does the assistant have the context it needs, and is the bug local at all? | [The Vibe Debugging Loop](<01 The Debugging Loop>) |
-| A coding agent keeps producing plausible but wrong fixes | What does the agent need to see, and what should it not see? | [Context Engineering for Coding Agents](<02 Context Engineering for Coding Agents>) |
-| A coding agent keeps breaking the same project convention | Which conventions does the agent need written down, and are they still accurate? | [Rules Files](<03 Rules Files - Teaching AI Your Conventions>) |
-| An AI-built app grows, and new features stop fitting together | Is there a plan, and is each feature built and documented end to end before the next? | [A Structured Workflow](<0 The Ralph Playbook/A Structured Workflow>) |
+| An AI-built app grows, and new features stop fitting together | Is there a plan, and is each feature built and documented end to end before the next? | [A Structured Workflow](<00 A Structured Workflow>) |
+| An autonomous agent loop keeps committing broken or duplicate work | What checks reject bad work, and are the specs and plan clear enough to follow? | [The Ralph Playbook](<01 The Ralph Playbook>) |
+| Nobody knows how a feature works, and there is no documentation | What does it do, provably, and how can it be rebuilt independently? | [Reverse Engineer a Feature](<02 Reverse Engineer a Feature>) |
+| An AI-generated fix keeps failing | Does the assistant have the context it needs, and is the bug local at all? | [The Debugging Loop](<04 The Debugging Loop>) |
+| A coding agent keeps breaking the same project convention | Which conventions does the agent need written down, and are they still accurate? | [Rules Files](<05 Rules Files - Teaching AI Your Conventions>) |
+| A coding agent keeps producing plausible but wrong fixes | What does the agent need to see, and what should it not see? | [Context Engineering for Coding Agents](<06 Context Engineering for Coding Agents>) |
 
 ## Serious Debugging Requires More Than One Kind of Evidence
 

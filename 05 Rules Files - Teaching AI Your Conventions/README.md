@@ -6,7 +6,7 @@ A coding agent starts every session as a new developer. It has no memory of yest
 
 ## What a Rules File Is
 
-A rules file is a plain Markdown file in the repository that the coding agent loads automatically. Claude Code reads `CLAUDE.md`, and many other assistants read `AGENTS.md`. Some tools also support smaller rules files scoped to file patterns, so the guidance for shell scripts only loads when the agent touches a shell script. [Context Engineering for Coding Agents](<../02 Context Engineering for Coding Agents>) compares these options.
+A rules file is a plain Markdown file in the repository that the coding agent loads automatically. Claude Code reads `CLAUDE.md`, and many other assistants read `AGENTS.md`. Some tools also support smaller rules files scoped to file patterns, so the guidance for shell scripts only loads when the agent touches a shell script. [Context Engineering for Coding Agents](<../06 Context Engineering for Coding Agents>) compares these options.
 
 Because the file lives in the repository, it is versioned, reviewed, and shared like any other code. Everyone on the team, and every agent session, works from the same conventions.
 
@@ -138,4 +138,4 @@ Conventions that live only in people's heads are invisible to an agent. Write th
 
 ---
 
-[← Previous: Context Engineering for Coding Agents](<../02 Context Engineering for Coding Agents>) · [Contents](../README.md#contents)
+[← Previous: The Debugging Loop](<../04 The Debugging Loop>) · [Contents](../README.md#contents) · [Next: Context Engineering for Coding Agents →](<../06 Context Engineering for Coding Agents>)
