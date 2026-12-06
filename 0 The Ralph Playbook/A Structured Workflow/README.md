@@ -283,6 +283,16 @@ The risk is not that AI suddenly makes senior engineers incompetent. It is that 
 
 And those abilities, not typing speed, were the edge in the first place.
 
+### The Workflow matters
+
+For an experienced engineer, the valuable abilities are not syntax recall or manual speed. They are things like causal reasoning, system intuition, tradeoff recognition, architecture judgment, debugging instincts, and knowing when a perfectly reasonable-looking solution deserves skepticism.
+
+The question, then, is not whether AI belongs in senior engineering.
+
+It is which parts of the thinking process should become cheaper, and which parts still need active participation.
+
+
+
 ## Believe the Hype, but Not All of It
 
 A full-stack app can come together in hours rather than weeks, but the author notes that a fast build is usually a boring one. The speed comes from structure, not from the model working alone. The developer still has to guide, review, and understand the code.
