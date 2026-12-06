@@ -235,6 +235,8 @@ The second is the agent itself, and this is the one that pays off every day. A f
 
 ## Step 6: The Coding Loop
 
+***The Edge Worth Preserving Is Not Syntax***
+
 A senior engineer gives an AI coding agent a production bug. The agent reads the repository, finds the relevant service, traces the query, proposes a fix, adds a regression test, runs the suite, and explains what changed.
 
 The patch works.
@@ -253,7 +255,8 @@ The risk is not that AI suddenly makes senior engineers incompetent. It is that 
 
 And those abilities, not typing speed, were the edge in the first place.
 
-The Workflow matters
+***The Workflow matters***
+
 For an experienced engineer, the valuable abilities are not syntax recall or manual speed. They are things like causal reasoning, system intuition, tradeoff recognition, architecture judgment, debugging instincts, and knowing when a perfectly reasonable-looking solution deserves skepticism.
 
 The question, then, is not whether AI belongs in senior engineering.
