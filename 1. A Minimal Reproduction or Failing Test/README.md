@@ -37,4 +37,4 @@ test("two concurrent submits create one invoice for a legacy account", async () 
 
 ---
 
-[Contents](../README.md#contents) · [Next: An Interactive Debugger →](<../2. An Interactive Debugger>)
+[← Previous: Context Engineering for Coding Agents](<../06 Context Engineering for Coding Agents>) · [Contents](../README.md#contents) · [Next: An Interactive Debugger →](<../2. An Interactive Debugger>)

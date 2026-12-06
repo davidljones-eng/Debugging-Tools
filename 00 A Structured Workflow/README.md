@@ -302,4 +302,4 @@ https://dev.to/wasp/a-structured-workflow-for-vibe-coding-full-stack-apps-352l
 
 ---
 
-[← Previous: Memory and Heap Analysis](<../10. Memory and Heap Analysis>) · [Contents](../README.md#contents) · [Next: The Ralph Playbook →](<../01 Ralph Playbook>)
+[Contents](../README.md#contents) · [Next: The Ralph Playbook →](<../01 Ralph Playbook>)

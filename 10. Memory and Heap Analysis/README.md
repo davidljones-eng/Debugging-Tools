@@ -46,4 +46,4 @@ In Node, start with `node --inspect`, take a heap snapshot in Chrome DevTools, r
 
 ---
 
-[← Previous: CPU Profilers and Flame Graphs](<../9. CPU Profilers and Flame Graphs>) · [Contents](../README.md#contents) · [Next: A Structured Workflow →](<../00 A Structured Workflow>)
+[← Previous: CPU Profilers and Flame Graphs](<../9. CPU Profilers and Flame Graphs>) · [Contents](../README.md#contents)

@@ -14,6 +14,17 @@ No single tool explains the complete system. The value comes from knowing which 
 
 ## Contents
 
+### Six Workflows
+
+Six workflows that put the ten tools below to work on a particular kind of problem:
+
+- [A Structured Workflow](<00 A Structured Workflow>): building a full-stack app with AI through a foundation, rules, a plan, vertical slices, and documentation.
+- [The Ralph Playbook](<01 Ralph Playbook>): running a coding agent in a loop, one task per fresh context, with tests and checks to reject bad work.
+- [Reverse Engineer a Feature](<02 Reverse Engineer a Feature>): taking one undocumented behavior from observation to a tested, independent implementation.
+- [The Debugging Loop](<04 Debugging Loop>): debugging AI-generated code with an AI assistant without getting stuck in a loop of failed fixes.
+- [Rules Files: Teaching AI Your Conventions](<05 Rules Files - Teaching AI Your Conventions>): writing project conventions down once, so a coding agent stops repeating mistakes the team already corrected.
+- [Context Engineering for Coding Agents](<06 Context Engineering for Coding Agents>): deciding what a coding agent sees, so its fixes rest on evidence instead of guesses.
+
 ### Ten Tools
 
 1. [A Minimal Reproduction or Failing Test](<1. A Minimal Reproduction or Failing Test>)
@@ -26,17 +37,6 @@ No single tool explains the complete system. The value comes from knowing which 
 8. [Distributed Tracing](<8. Distributed Tracing>)
 9. [CPU Profilers and Flame Graphs](<9. CPU Profilers and Flame Graphs>)
 10. [Memory and Heap Analysis](<10. Memory and Heap Analysis>)
-
-### Six Workflows
-
-Six workflows that put the tools to work on a particular kind of problem:
-
-- [A Structured Workflow](<00 A Structured Workflow>): building a full-stack app with AI through a foundation, rules, a plan, vertical slices, and documentation.
-- [The Ralph Playbook](<01 Ralph Playbook>): running a coding agent in a loop, one task per fresh context, with tests and checks to reject bad work.
-- [Reverse Engineer a Feature](<02 Reverse Engineer a Feature>): taking one undocumented behavior from observation to a tested, independent implementation.
-- [The Debugging Loop](<04 Debugging Loop>): debugging AI-generated code with an AI assistant without getting stuck in a loop of failed fixes.
-- [Rules Files: Teaching AI Your Conventions](<05 Rules Files - Teaching AI Your Conventions>): writing project conventions down once, so a coding agent stops repeating mistakes the team already corrected.
-- [Context Engineering for Coding Agents](<06 Context Engineering for Coding Agents>): deciding what a coding agent sees, so its fixes rest on evidence instead of guesses.
 
 ## Which Tool Answers Which Question
 

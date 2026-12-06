@@ -195,4 +195,4 @@ https://martinfowler.com/articles/exploring-gen-ai/context-engineering-coding-ag
 
 ---
 
-[← Previous: Rules Files: Teaching AI Your Conventions](<../05 Rules Files - Teaching AI Your Conventions>) · [Contents](../README.md#contents)
+[← Previous: Rules Files: Teaching AI Your Conventions](<../05 Rules Files - Teaching AI Your Conventions>) · [Contents](../README.md#contents) · [Next: A Minimal Reproduction or Failing Test →](<../1. A Minimal Reproduction or Failing Test>)
