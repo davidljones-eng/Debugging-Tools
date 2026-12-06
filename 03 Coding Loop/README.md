@@ -144,4 +144,8 @@ This one is different because the mechanism is reusable.
 
 Suppose the failure occurred like this:
 
+<img width="717" height="254" alt="image" src="https://github.com/user-attachments/assets/64b92971-0fd0-4dcb-a866-8bc66b015c6d" />
+
+
+
 [← Previous: Reverse Engineer a Feature](<../02 Reverse Engineer a Feature>) · [Contents](../README.md#contents) · [Next: The Debugging Loop →](<../04 Debugging Loop>)
