@@ -28,7 +28,10 @@ isRefunded = true
 
 What does that state mean?
 
-Can an unpaid order be refunded? Can something be cancelled and refunded simultaneously? Does cancellation describe the current state of the order or merely an event that happened earlier?
+- Can an unpaid order be refunded? 
+- Can an unpaid order be cancelled? 
+- Can something be cancelled and refunded simultaneously? 
+- Does cancellation describe the current state of the order or merely an event that happened earlier?
 
 You can solve these problems with validation, but validation means the application can first construct a meaningless state and must then remember to reject it.
 
