@@ -224,7 +224,9 @@ Once you have an answer, challenge it. Ask what would make it wrong. Compare it 
 
 Finally, ask the question that matters most for senior work:
 
-If this breaks in production, do I understand the decision well enough to own what happens next?
+- If this breaks in production, do I understand the decision well enough to own what happens next?
+
+If I cannot explain why the proposed solution works, what assumptions it makes, and under what conditions it might fail, I'm not ready to approve it.
 
 That is a much better standard than insisting a human personally produce every line.
 
