@@ -447,4 +447,4 @@ https://vibecoding.app/vibe-debugging
 
 ---
 
-[← Previous: Reverse Engineer a Feature](<../02 Reverse Engineer a Feature>) · [Contents](../README.md#contents) · [Next: Rules Files: Teaching AI Your Conventions →](<../05 Rules Files - Teaching AI Your Conventions>)
+[← Previous: The Coding Loop](<../03 Coding Loop>) · [Contents](../README.md#contents) · [Next: Rules Files: Teaching AI Your Conventions →](<../05 Rules Files - Teaching AI Your Conventions>)

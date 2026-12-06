@@ -6,21 +6,22 @@ Serious software changes the nature of the problem.
 
 A request passes through authentication, application services, databases, queues, caches, external APIs, and background workers. The failure may occur only for one customer, one data shape, or one sequence of concurrent requests. By the time someone investigates, the original process may have restarted and the user may be unable to reproduce what happened.
 
-At that point, neither coding and debugging cannot depend on intuition alone. The application must leave evidence behind.
+At that point, neither coding nor debugging can depend on intuition alone. The application must leave evidence behind.
 
-It helps to think of debugging tools as a collection of products installed after the first incident. Each tool answers a different question. A debugger shows how one execution moves through code. Structured logs explain what happened during a real operation. Metrics reveal whether the problem is isolated or systemic. Traces show where time disappeared across services. Profilers expose expensive work, while heap snapshots reveal which objects refuse to leave memory.
+It helps to think of debugging tools as more than a collection of products installed after the first incident. Each tool answers a different question. A debugger shows how one execution moves through code. Structured logs explain what happened during a real operation. Metrics reveal whether the problem is isolated or systemic. Traces show where time disappeared across services. Profilers expose expensive work, while heap snapshots reveal which objects refuse to leave memory.
 
 No single tool explains the complete system. The value comes from knowing which question needs evidence and choosing the tool that can produce it.
 
 ## Contents
 
-### Six Workflows
+### Seven Workflows
 
-Six workflows that put the ten tools below to work on a particular kind of problem:
+Seven workflows that put the ten tools below to work on a particular kind of problem:
 
 - [A Structured Workflow](<00 A Structured Workflow>): building a full-stack app with AI through a foundation, rules, a plan, vertical slices, and documentation.
 - [The Ralph Playbook](<01 Ralph Playbook>): running a coding agent in a loop, one task per fresh context, with tests and checks to reject bad work.
 - [Reverse Engineer a Feature](<02 Reverse Engineer a Feature>): taking one undocumented behavior from observation to a tested, independent implementation.
+- [The Coding Loop](<03 Coding Loop>): forming your own opinion before asking AI for one, so it challenges your thinking instead of replacing it.
 - [The Debugging Loop](<04 Debugging Loop>): debugging AI-generated code with an AI assistant without getting stuck in a loop of failed fixes.
 - [Rules Files: Teaching AI Your Conventions](<05 Rules Files - Teaching AI Your Conventions>): writing project conventions down once, so a coding agent stops repeating mistakes the team already corrected.
 - [Context Engineering for Coding Agents](<06 Context Engineering for Coding Agents>): deciding what a coding agent sees, so its fixes rest on evidence instead of guesses.
@@ -57,6 +58,7 @@ Start from the symptom in front of you, then reach for the tool that produces th
 | An AI-built app grows, and new features stop fitting together | Is there a plan, and is each feature built and documented end to end before the next? | [A Structured Workflow](<00 A Structured Workflow>) |
 | An autonomous agent loop keeps committing broken or duplicate work | What checks reject bad work, and are the specs and plan clear enough to follow? | [The Ralph Playbook](<01 Ralph Playbook>) |
 | Nobody knows how a feature works, and there is no documentation | What does it do, provably, and how can it be rebuilt independently? | [Reverse Engineer a Feature](<02 Reverse Engineer a Feature>) |
+| I'm tempted to hand the whole problem to AI | What do I already believe, and what evidence would contradict it? | [The Coding Loop](<03 Coding Loop>) |
 | An AI-generated fix keeps failing | Does the assistant have the context it needs, and is the bug local at all? | [The Debugging Loop](<04 Debugging Loop>) |
 | A coding agent keeps breaking the same project convention | Which conventions does the agent need written down, and are they still accurate? | [Rules Files](<05 Rules Files - Teaching AI Your Conventions>) |
 | A coding agent keeps producing plausible but wrong fixes | What does the agent need to see, and what should it not see? | [Context Engineering for Coding Agents](<06 Context Engineering for Coding Agents>) |
