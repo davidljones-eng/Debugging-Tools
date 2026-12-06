@@ -280,4 +280,4 @@ An AI agent can make that loop easier to navigate. The confidence still comes fr
 
 ---
 
-[← Previous: The Ralph Playbook](<../01 The Ralph Playbook>) · [Contents](../README.md#contents) · [Next: The Debugging Loop →](<../04 The Debugging Loop>)
+[← Previous: The Ralph Playbook](<../01 Ralph Playbook>) · [Contents](../README.md#contents) · [Next: The Debugging Loop →](<../04 Debugging Loop>)

@@ -275,7 +275,7 @@ This is purely for my own understanding. If a feature I expected to touch three 
 
 After implementation, the agent writes the test cases first and runs them itself. Then I test the remaining cases I have in my head, manually. The timing matters. If something breaks, I report it in the same session, while the agent still has the full context of what it just built. Explaining a bug there takes one message. Explaining it two days later in a fresh session takes a lot more than that.
 
-Each vertical slice is a natural point to add a failing test before the feature is built and to confirm it passes after. When a slice breaks, [the debugging loop](<../04 The Debugging Loop>) applies: frame the symptom, give the model the evidence, and ask for an explanation before a fix. When a recurring mistake shows up, it becomes a new rule.
+Each vertical slice is a natural point to add a failing test before the feature is built and to confirm it passes after. When a slice breaks, [the debugging loop](<../04 Debugging Loop>) applies: frame the symptom, give the model the evidence, and ask for an explanation before a fix. When a recurring mistake shows up, it becomes a new rule.
 
 For UI, I test in the browser, and the agent can too. With the Chrome DevTools MCP, Claude in Chrome, or Playwright, it can open the page, click through the flow, and read the console on its own.
 
@@ -302,4 +302,4 @@ https://dev.to/wasp/a-structured-workflow-for-vibe-coding-full-stack-apps-352l
 
 ---
 
-[← Previous: Memory and Heap Analysis](<../10. Memory and Heap Analysis>) · [Contents](../README.md#contents) · [Next: The Ralph Playbook →](<../01 The Ralph Playbook>)
+[← Previous: Memory and Heap Analysis](<../10. Memory and Heap Analysis>) · [Contents](../README.md#contents) · [Next: The Ralph Playbook →](<../01 Ralph Playbook>)

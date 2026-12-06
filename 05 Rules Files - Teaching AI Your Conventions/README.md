@@ -138,4 +138,4 @@ Conventions that live only in people's heads are invisible to an agent. Write th
 
 ---
 
-[← Previous: The Debugging Loop](<../04 The Debugging Loop>) · [Contents](../README.md#contents) · [Next: Context Engineering for Coding Agents →](<../06 Context Engineering for Coding Agents>)
+[← Previous: The Debugging Loop](<../04 Debugging Loop>) · [Contents](../README.md#contents) · [Next: Context Engineering for Coding Agents →](<../06 Context Engineering for Coding Agents>)

@@ -170,7 +170,7 @@ This is quite a long list! However, we're in a "storming" phase right now and wi
 
 ## Make the Agent Show Its Reasoning
 
-Before any code changes, I ask the agent to explain its theory and label each claim as observed, inferred, or unknown. A wrong theory is cheap to correct in prose and expensive to correct in a diff. This is the same step that keeps [the debugging loop](<../04 The Debugging Loop>) short.
+Before any code changes, I ask the agent to explain its theory and label each claim as observed, inferred, or unknown. A wrong theory is cheap to correct in prose and expensive to correct in a diff. This is the same step that keeps [the debugging loop](<../04 Debugging Loop>) short.
 
 ## Verify Outside the Agent
 
