@@ -55,17 +55,11 @@ Sometimes the protection belongs in a type system. Sometimes it belongs in datab
 
 ## 2. Ownership Is Narrower Than Accessibility
 
-A value often becomes shared for legitimate reasons.
+A value often becomes shared for legitimate reasons. It begins in one module. Another part of the application needs it, so it becomes accessible there too. Later another consumer appears. Eventually there is one convenient shared place from which many parts of the system can read the same information.
 
-It begins in one module. Another part of the application needs it, so it becomes accessible there too. Later another consumer appears. Eventually there is one convenient shared place from which many parts of the system can read the same information.
+***The architectural mistake happens when broad accessibility quietly turns into broad ownership.***
 
-The architectural mistake happens when broad accessibility quietly turns into broad ownership.
-
-Suppose several parts of an application need to know whether an account is suspended. Billing may display that status. Authorization checks may depend on it. An administrative UI may show it. Background processing might alter its behavior when suspension is active.
-
-There is nothing inherently problematic about all those consumers being able to read the state.
-
-That does not mean all of them should be allowed to decide it.
+Suppose several parts of an application need to know whether an account is suspended. Billing may display that status. Authorization checks may depend on it. An administrative UI may show it. Background processing might alter its behavior when suspension is active. There is nothing inherently problematic about all those consumers being able to read the state. That does not mean all of them should be allowed to decide it.
 
 A design may expose:
 
@@ -87,7 +81,7 @@ Eventually debugging becomes difficult because nobody can answer a simple questi
 
 This pattern appears in frontend state, caches, configuration, permissions, workflow state, feature flags, and domain entities.
 
-Many places may need information. Far fewer places should usually have authority over what that information means.
+***Many places may need information. Far fewer places should usually have authority over what that information means.***
 
 ## 3. Important Side Effects Are Difficult to Miss
 
