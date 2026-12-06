@@ -144,8 +144,68 @@ This one is different because the mechanism is reusable.
 
 Suppose the failure occurred like this:
 
-<img width="717" height="254" alt="image" src="https://github.com/user-attachments/assets/64b92971-0fd0-4dcb-a866-8bc66b015c6d" />
+<img width="717" height="254" alt="Two requests both read 'not processed' and both insert an order" src="https://github.com/user-attachments/assets/64b92971-0fd0-4dcb-a866-8bc66b015c6d" />
 
+The useful thing you learned is not simply “add this lock.”
 
+You learned that the system relied on a check-then-write sequence as though the two actions happened atomically.
+
+That same misunderstanding can appear in inventory reservation, account balances, job processing, idempotency checks, seat booking, or distributed coordination. Once the mechanism becomes part of your mental model, future bugs that look unrelated become easier to recognize.
+
+This is where AI can quietly change the learning loop.
+
+Without AI, you might have spent enough time inside the failure to discover the mechanism almost accidentally. With AI, the patch can arrive before that understanding forms.
+
+There is no reason to reject the faster path. Take the patch.
+
+Then, when the bug is important enough, spend a little more time reconstructing why it worked.
+
+What sequence of events made the failure possible?
+
+Which assumption was false?
+
+What guarantee did the fix introduce?
+
+Where else in the system could the same mechanism exist?
+
+Stack Overflow’s 2026 survey shows that debugging and troubleshooting are already common AI use cases. That will almost certainly continue because debugging is exactly the kind of work where fast search and broad codebase context are useful.
+
+The danger is not that AI becomes good at debugging.
+
+It is that engineers become good at accepting patches and stop building explanations.
+
+A fixed bug restores the system.
+
+An understood bug improves the engineer too.
+
+## 5. Keep a Few Skills Expensive on Purpose
+
+This does not mean scheduling a ceremonial “no AI Friday.”
+
+It also does not mean writing boilerplate manually because struggle is somehow virtuous.
+
+Most friction in software development deserves to disappear.
+
+But some abilities remain valuable precisely because they are needed when normal assumptions fail. Reading unfamiliar code without a summary, reasoning from incomplete logs, understanding transaction boundaries, evaluating a risky migration, tracing concurrency, estimating blast radius, or making an architectural tradeoff are examples.
+
+If losing one of those abilities would make you unable to judge the output of your tools, it deserves occasional exercise.
+
+That might mean reading a trace yourself before asking AI what happened. It might mean sketching the state transitions of a failure before requesting a diagnosis. For a critical database migration, you might inspect the locking and rollback implications yourself before asking an agent to review them.
+
+The goal is not independence for its own sake.
+
+It is calibration.
+
+A calculator can outperform a human at arithmetic while numerical intuition remains valuable. If the calculator says a restaurant bill is $83,000, you want enough intuition to know something is wrong before carefully verifying the calculation.
+
+Software has similar moments.
+
+An AI may suggest retrying a state-changing request. An engineer with enough distributed-systems intuition should immediately wonder whether the operation is idempotent.
+
+It may generate a migration that rewrites an enormous table. Someone should instinctively ask about locking, runtime, deployment strategy, and rollback.
+
+Those instincts do not require manually performing every task forever. They require enough continued contact with the underlying mechanisms that surprising output still feels surprising.
+
+METR’s work on developer productivity is a useful reminder of how quickly this space is changing. Its early-2025 experiment found experienced open-source developers slower with the AI tools tested at the time. Its 2026 follow-up suggested newer systems were probably providing more benefit, while also explaining why selection effects made the magnitude difficult to estimate cleanly.
 
 [← Previous: Reverse Engineer a Feature](<../02 Reverse Engineer a Feature>) · [Contents](../README.md#contents) · [Next: The Debugging Loop →](<../04 Debugging Loop>)
